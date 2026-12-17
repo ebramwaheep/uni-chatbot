@@ -44,13 +44,37 @@ CAMPUS_LOCATION_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-SPECIALIZATION_PATTERNS: dict[str, re.Pattern] = {
+MASTER_QUERY_PATTERN = re.compile(
+    r"\b(master'?s?|m1|m2|postgraduate|lecco|bi2e|ivem|le\s+cnam|cnam|uha|umlp|heritage\s+management|smart\s+buildings?)\b|ماجستير",
+    re.IGNORECASE,
+)
+
+UNDERGRAD_SPECIALIZATION_PATTERNS: dict[str, re.Pattern] = {
     "AI Data Science": re.compile(r"\b(ai|artificial\s+intelligence|data\s+science)\b", re.IGNORECASE),
     "Architecture Engineering": re.compile(r"\b(architect\w*|ensa\s+paris)\b", re.IGNORECASE),
     "Cybersecurity Communications": re.compile(r"\b(cyber\w*|communications?\s+engineering)\b", re.IGNORECASE),
     "Embedded Systems Robotics": re.compile(r"\b(embedded|robotics?)\b", re.IGNORECASE),
     "Mechanical Mechatronics": re.compile(r"\b(mechanical|mechatronics?)\b", re.IGNORECASE),
     "Urban Engineering": re.compile(r"\b(urban|eivp)\b", re.IGNORECASE),
+    "Applied Languages": re.compile(r"\b(applied\s+(?:foreign\s+)?languages?|specialized\s+translation)\b", re.IGNORECASE),
+    "BUT Smart Energy": re.compile(r"\b(but\b|smart\s+energy)\b", re.IGNORECASE),
+    "Digital Marketing": re.compile(r"\b(digital\s+marketing|iut\s+de\s+blois)\b", re.IGNORECASE),
+    "Economics Management": re.compile(r"\b(economics?\s*(?:&|and)\s*management|nantes\s+universit\w*)\b", re.IGNORECASE),
+    "Hotel Management": re.compile(r"\b(hotel\s+management|hospitality\s+management)\b", re.IGNORECASE),
+}
+
+MASTER_SPECIALIZATION_PATTERNS: dict[str, re.Pattern] = {
+    "Master Computer Network IoT Le CNAM": re.compile(r"\b(computer\s+networks?|iot\s+systems?|le\s+cnam|cnam)\b", re.IGNORECASE),
+    "Master En Genie Mecanique UHA": re.compile(r"\b(ivem|vehicle\s+engineering|genie\s+mecanique|génie\s+mécanique|haute[- ]alsace|uha|mechanical|mechatronics?)\b", re.IGNORECASE),
+    "Master Etudes Europeennes Et Internationales USN": re.compile(r"\b(european\s+and\s+international|middle\s+east\s+track|etudes\s+europeennes|études\s+européennes)\b", re.IGNORECASE),
+    "Master Heritage Management UPS": re.compile(r"\b(heritage\s+management)\b", re.IGNORECASE),
+    "Master Languages E-Commerce And Communication UMLP": re.compile(r"\b(lecco|e-?commerce\s+and\s+communication|marie\s*(?:&|and)\s*louis\s+pasteur|umlp)\b", re.IGNORECASE),
+    "Masters Degree In Smart Buildings And Energy Efficiency": re.compile(r"\b(bi2e|smart\s+buildings?|energy\s+efficiency)\b", re.IGNORECASE),
+}
+
+SPECIALIZATION_PATTERNS: dict[str, re.Pattern] = {
+    **UNDERGRAD_SPECIALIZATION_PATTERNS,
+    **MASTER_SPECIALIZATION_PATTERNS,
 }
 
 GREETING_PATTERN = re.compile(
@@ -95,8 +119,11 @@ def detect_specialization(query: str) -> str | None:
     """Detect if a query targets exactly one academic specialization (skip for comparisons)."""
     if is_broad_comparison_query(query):
         return None
-    matches = [spec for spec, pattern in SPECIALIZATION_PATTERNS.items() if pattern.search(query)]
-    return matches[0] if len(matches) == 1 else None
+    if MASTER_QUERY_PATTERN.search(query):
+        master_matches = [spec for spec, pattern in MASTER_SPECIALIZATION_PATTERNS.items() if pattern.search(query)]
+        return master_matches[0] if len(master_matches) == 1 else None
+    undergrad_matches = [spec for spec, pattern in UNDERGRAD_SPECIALIZATION_PATTERNS.items() if pattern.search(query)]
+    return undergrad_matches[0] if len(undergrad_matches) == 1 else None
 
 
 def rewrite_query_with_history(

@@ -17,58 +17,89 @@ EXTRACTED_DIR = DATA_DIR / "extracted"
 OUTPUT_FILE = BASE_DIR / "knowledge_base.json"
 BATCH_SIZE = 25
 
-EXTRACTION_PROMPT = """Transcribe ALL factual information from this university engineering brochure PDF into clean, structured Markdown.
+EXTRACTION_PROMPT = """Transcribe ALL factual information from this university program brochure PDF into clean, structured Markdown.
 
 Strict rules:
-1. Preserve every single fact, course name, elective option, internship requirement, partner university, language requirement, credit count, duration, career path, and contact detail exactly as shown. Do NOT invent or omit anything.
+1. Preserve every single fact, course name, elective option, internship requirement, partner university, language requirement, credit count, duration, career path, admission condition, and contact detail exactly as shown. Do NOT invent or omit anything.
 2. Fix any visual layout/column issues: each semester box must have its own `## Semester N` heading with ONLY the courses, electives, and notes that visually belong to that semester box.
-3. For electives that list sub-options, indent the sub-options clearly under their elective (e.g., `- Elective 8:` followed by indented bullet points).
+3. For electives or modules that list sub-options, indent the sub-options clearly under their heading (e.g., `- Elective 8:` followed by indented bullet points).
 4. Use ONLY these top-level `## ` Markdown section headings (omit any section not present in the brochure):
    - `## Overview & Why Study`
    - `## Program Facts`
    - `## Possible Career Paths`
    - `## Semester 1` through `## Semester N` (one `## ` section per semester shown)
+   - `## Curriculum & Pillars of Expertise` (if the brochure organizes courses by pillars instead of numbered semesters)
+   - `## Admissions Conditions`
    - `## Contact Information`
 5. Output ONLY the Markdown content (no code fences, no preamble, no commentary).
 """
 
+ACRONYM_MAP = {
+    "Ai": "AI",
+    "Ufe": "UFE",
+    "But": "BUT",
+    "Iot": "IoT",
+    "Cnam": "CNAM",
+    "Uha": "UHA",
+    "Usn": "USN",
+    "Ups": "UPS",
+    "Umlp": "UMLP",
+}
+
 
 def clean_name(filename: str) -> str:
-    """Turn 'ai_data_science' into 'AI Data Science' and 'ufe_...' into 'UFE ...'."""
-    name = filename.replace("_", " ").title()
-    return name.replace("Ai ", "AI ").replace("Ufe ", "UFE ")
+    """Turn file stems into clean category names while preserving existing cached names."""
+    name = re.sub(r"e-commerce", "ECOMMERCE_TOKEN", filename, flags=re.IGNORECASE)
+    name = re.sub(r"(?:[-_]+(?:compressed|brochure|\d+))+$", "", name, flags=re.IGNORECASE)
+    words = [ACRONYM_MAP.get(w.title(), w.title()) for w in re.split(r"[-_]+", name) if w]
+    cleaned = " ".join(words).replace("Ecommerce Token", "E-Commerce")
+    return cleaned
 
 
 def extract_pdf_to_markdown(client: SovereignClient, pdf_path: Path) -> str:
-    """Render PDF pages to PNG images and transcribe layout via SovereignEG Qwen3-VL."""
+    """Render PDF pages to PNG images and transcribe layout via SovereignEG Qwen3-VL (with pypdf fallback)."""
+    content_parts: list[dict] | str
+    use_vision = False
     try:
         import pypdfium2 as pdfium
-    except ImportError as exc:
-        raise RuntimeError(
-            "Re-extracting new PDFs requires pypdfium2 (`python -m pip install pypdfium2`). "
-            "Existing brochures already have cached Markdown in data/extracted/."
-        ) from exc
 
-    doc = pdfium.PdfDocument(str(pdf_path))
-    content_parts: list[dict] = []
-    for page in doc:
-        pil_img = page.render(scale=2.0).to_pil()
-        buf = io.BytesIO()
-        pil_img.save(buf, format="PNG")
-        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-        content_parts.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
-    content_parts.append({"type": "text", "text": EXTRACTION_PROMPT})
+        doc = pdfium.PdfDocument(str(pdf_path))
+        parts: list[dict] = []
+        for page in doc:
+            pil_img = page.render(scale=2.0).to_pil()
+            buf = io.BytesIO()
+            pil_img.save(buf, format="PNG")
+            b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+            parts.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
+        parts.append({"type": "text", "text": EXTRACTION_PROMPT})
+        content_parts = parts
+        use_vision = True
+    except ImportError:
+        try:
+            from pypdf import PdfReader
 
+            reader = PdfReader(str(pdf_path))
+            raw_text = "\n\n".join((p.extract_text() or "").strip() for p in reader.pages).strip()
+        except ImportError:
+            raw_text = ""
+
+        if len(raw_text) < 100:
+            raise RuntimeError(
+                f"Cannot extract '{pdf_path.name}': pypdfium2 is not installed yet (run update.bat to install requirements.txt)."
+            )
+        content_parts = f"{EXTRACTION_PROMPT}\n\nRaw PDF Text ({pdf_path.name}):\n{raw_text}"
+
+    chat_kwargs = {"models": VISION_MODELS} if use_vision else {}
     text = client.chat(
         messages=[{"role": "user", "content": content_parts}],
-        models=VISION_MODELS,
         temperature=0.0,
         max_tokens=4096,
+        **chat_kwargs,
     )
     text = re.sub(r"^```(?:markdown)?\s*", "", text.strip())
     text = re.sub(r"\s*```$", "", text)
     if not text:
-        raise RuntimeError(f"Vision extraction returned empty output for {pdf_path.name}")
+        raise RuntimeError(f"Extraction returned empty output for {pdf_path.name}")
     return text
 
 

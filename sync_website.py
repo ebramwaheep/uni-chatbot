@@ -163,7 +163,7 @@ def extract_page_content(html: str, url: str) -> dict:
 
 
 def synthesize_markdown(filename: str, pages: list[dict]) -> str:
-    """Use Gemini to convert raw scraped UFE pages + tables into clean ## Section Markdown."""
+    """Use SovereignEG to convert raw scraped UFE pages + tables into clean ## Section Markdown."""
     raw_blocks = []
     for p in pages:
         block = f"=== PAGE: {p['title']} ({p['url']}) ===\n"
@@ -245,7 +245,7 @@ def sync_ufe_website() -> list[Path]:
             print(f"No scraped pages mapped to {filename}; keeping existing file.")
             continue
 
-        print(f"Structuring {filename} from {len(group_pages)} pages via Gemini...")
+        print(f"Structuring {filename} from {len(group_pages)} pages via SovereignEG...")
         md_content = synthesize_markdown(filename, group_pages)
         out_path = DATA_DIR / filename
         out_path.write_text(md_content + "\n", encoding="utf-8")

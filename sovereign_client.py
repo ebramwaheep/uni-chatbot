@@ -38,7 +38,7 @@ def strip_thinking(text: str) -> str:
 
 class SovereignClient:
     def __init__(self, api_key: str | None = None, base_url: str = SOVEREIGNEG_BASE_URL, timeout: float = 60.0):
-        key = api_key or os.getenv("SOVEREIGNEG_API_KEY") or os.getenv("SOVEREIGN_API_KEY")
+        key = (api_key or os.getenv("SOVEREIGNEG_API_KEY") or os.getenv("SOVEREIGN_API_KEY") or "").strip().strip('"').strip("'")
         if not key:
             raise ValueError("SOVEREIGNEG_API_KEY not found. Add it to your .env file.")
         self.api_key = key
