@@ -1,0 +1,2995 @@
+{
+  "naive_chunk_count": 116,
+  "proposed_chunk_count": 113,
+  "num_queries": 50,
+  "summary": {
+    "M1: BM25 Lexical (pypdf)": {
+      "Recall@1": 52.3,
+      "Recall@3": 70.5,
+      "Recall@5": 72.7,
+      "MRR@5": 61.1,
+      "nDCG@5": 64.0,
+      "InDomain_Acc": 70.5,
+      "Abstention_Acc": 100.0,
+      "Overall_Acc": 74.0,
+      "Avg_Retrieval_ms": 0.8,
+      "Category_Acc": {
+        "Multi-Column Curriculum": 66.7,
+        "Vectorized PDF (Architecture)": 33.3,
+        "Multilingual Campus Directory": 80.0,
+        "Web Portal & Admissions": 100.0,
+        "Multi-Turn & Comparisons": 50.0,
+        "Unanswerable Abstention": 100.0
+      }
+    },
+    "M2: Naive Dense RAG (pypdf)": {
+      "Recall@1": 52.3,
+      "Recall@3": 70.5,
+      "Recall@5": 79.5,
+      "MRR@5": 63.1,
+      "nDCG@5": 67.3,
+      "InDomain_Acc": 68.2,
+      "Abstention_Acc": 100.0,
+      "Overall_Acc": 72.0,
+      "Avg_Retrieval_ms": 3123.4,
+      "Category_Acc": {
+        "Multi-Column Curriculum": 66.7,
+        "Vectorized PDF (Architecture)": 16.7,
+        "Multilingual Campus Directory": 70.0,
+        "Web Portal & Admissions": 100.0,
+        "Multi-Turn & Comparisons": 66.7,
+        "Unanswerable Abstention": 100.0
+      }
+    },
+    "M3: VLM-Semantic RAG (Ablation)": {
+      "Recall@1": 72.7,
+      "Recall@3": 84.1,
+      "Recall@5": 93.2,
+      "MRR@5": 80.2,
+      "nDCG@5": 83.4,
+      "InDomain_Acc": 93.2,
+      "Abstention_Acc": 100.0,
+      "Overall_Acc": 94.0,
+      "Avg_Retrieval_ms": 3212.4,
+      "Category_Acc": {
+        "Multi-Column Curriculum": 100.0,
+        "Vectorized PDF (Architecture)": 83.3,
+        "Multilingual Campus Directory": 100.0,
+        "Web Portal & Admissions": 100.0,
+        "Multi-Turn & Comparisons": 66.7,
+        "Unanswerable Abstention": 100.0
+      }
+    },
+    "M4: Proposed Hybrid VLM-RAG": {
+      "Recall@1": 72.7,
+      "Recall@3": 81.8,
+      "Recall@5": 95.5,
+      "MRR@5": 79.6,
+      "nDCG@5": 83.4,
+      "InDomain_Acc": 100.0,
+      "Abstention_Acc": 100.0,
+      "Overall_Acc": 100.0,
+      "Avg_Retrieval_ms": 3036.3,
+      "Category_Acc": {
+        "Multi-Column Curriculum": 100.0,
+        "Vectorized PDF (Architecture)": 100.0,
+        "Multilingual Campus Directory": 100.0,
+        "Web Portal & Admissions": 100.0,
+        "Multi-Turn & Comparisons": 100.0,
+        "Unanswerable Abstention": 100.0
+      }
+    }
+  },
+  "ans_top1_scores": [
+    0.7053415775299072,
+    0.6342208385467529,
+    0.6547728776931763,
+    0.6800218224525452,
+    0.6727573871612549,
+    0.7660320997238159,
+    0.6752506494522095,
+    0.7913771867752075,
+    0.7459864616394043,
+    0.8322054147720337,
+    0.7753864526748657,
+    0.7503646612167358,
+    0.6488751769065857,
+    0.838842511177063,
+    0.8436305522918701,
+    0.7376251220703125,
+    0.42667004466056824,
+    0.8178026676177979,
+    0.6313103437423706,
+    0.6064329147338867,
+    0.7268408536911011,
+    0.5805198550224304,
+    0.5593547224998474,
+    0.5801109671592712,
+    0.5108884572982788,
+    0.5577577352523804,
+    0.6499795913696289,
+    0.7446107268333435,
+    0.6630575656890869,
+    0.3623092770576477,
+    0.6960040330886841,
+    0.38683873414993286,
+    0.7911210060119629,
+    0.7851825952529907,
+    0.34075263142585754,
+    0.880621075630188,
+    0.7216231822967529,
+    0.8115221261978149,
+    0.6961324214935303,
+    0.7153111100196838,
+    0.6172934770584106,
+    0.791931688785553,
+    0.6841840744018555,
+    0.7574737071990967
+  ],
+  "unans_top1_scores": [
+    0.49728089570999146,
+    0.6302059292793274,
+    0.5226984620094299,
+    0.608901858329773,
+    0.543183445930481,
+    0.3515249788761139
+  ],
+  "queries": [
+    {
+      "id": "C1_01",
+      "category": "Multi-Column Curriculum",
+      "question": "What courses are in Semester 1 of AI Data Science?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": false,
+          "latency_ms": 0.6,
+          "top_hit": "AI Data Science :: FixedChunk (11.042)",
+          "answer_excerpt": "The courses in Semester 1 of the AI Data Science program are:\n\n- Mathematics 1\n- Physical Mechanics\n- Waves and Electromagnetism\n- Introduction to Programming\n- Eco Design\n- French Language\n- English Language\n- Statistics and Probabilities\n"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": false,
+          "latency_ms": 1648.1,
+          "top_hit": "AI Data Science :: FixedChunk (0.745)",
+          "answer_excerpt": "The courses in Semester 1 of the AI Data Science program are:\n\n- Mathematics 1\n- Physical Mechanics\n- Waves and Electromagnetism\n- Introduction to Programming\n- Eco Design\n- French Language\n- English Language\n- Statistics and Probabilities\n"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1099.6,
+          "top_hit": "AI Data Science :: Semester 1 (0.710)",
+          "answer_excerpt": "In Semester 1 of the AI Data Science program, the following courses are offered:\n\n- Mathematics 1\n- Physical Mechanics\n- Waves and Electromagnetism\n- Introduction to Programming\n- Eco Design\n- French Language\n- English Language"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1316.0,
+          "top_hit": "AI Data Science :: Semester 1 (0.705)",
+          "answer_excerpt": "In Semester 1 of the AI Data Science program, the courses are:\n\n- Mathematics 1\n- Physical Mechanics\n- Waves and Electromagnetism\n- Introduction to Programming\n- Eco Design\n- French Language\n- English Language"
+        }
+      }
+    },
+    {
+      "id": "C1_02",
+      "category": "Multi-Column Curriculum",
+      "question": "Which semester is Machine Learning taught in AI Data Science?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": false,
+          "latency_ms": 0.6,
+          "top_hit": "AI Data Science :: FixedChunk (20.530)",
+          "answer_excerpt": "Machine Learning is taught in Semester 7 of the Artificial Intelligence and Data Science Engineering program."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": false,
+          "latency_ms": 1981.1,
+          "top_hit": "AI Data Science :: FixedChunk (0.675)",
+          "answer_excerpt": "Machine Learning is taught in Semester 7 of the AI Data Science program."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 1455.0,
+          "top_hit": "AI Data Science :: Semester 8 (0.634)",
+          "answer_excerpt": "Machine Learning is taught in Semester 6 of the AI Data Science specialization."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 1645.6,
+          "top_hit": "AI Data Science :: Semester 8 (0.634)",
+          "answer_excerpt": "Machine Learning is taught in Semester 6 of the AI Data Science specialization."
+        }
+      }
+    },
+    {
+      "id": "C1_03",
+      "category": "Multi-Column Curriculum",
+      "question": "What are the Elective 12 options in AI Data Science?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "AI Data Science :: FixedChunk (13.997)",
+          "answer_excerpt": "The Elective 12 options in the AI Data Science program are:\n\n- Big Data Analytics\n- Information and Computer Networks Security\n- High Performance Computing"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 1704.4,
+          "top_hit": "AI Data Science :: FixedChunk (0.679)",
+          "answer_excerpt": "The Elective 12 options in the AI Data Science program are:\n\n- Big Data Analytics\n- Information and Computer Networks Security\n- High Performance Computing"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 2765.4,
+          "top_hit": "AI Data Science :: Semester 5 (0.655)",
+          "answer_excerpt": "In the AI Data Science program, the Elective 12 options for Semester 8 are:\n\n- Big Data Analytics\n- Information and Computer Networks Security\n- High Performance Computing"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 1354.6,
+          "top_hit": "AI Data Science :: Semester 5 (0.655)",
+          "answer_excerpt": "In the AI Data Science program, the Elective 12 options for Semester 8 are:\n\n- Big Data Analytics\n- Information and Computer Networks Security\n- High Performance Computing"
+        }
+      }
+    },
+    {
+      "id": "C1_04",
+      "category": "Multi-Column Curriculum",
+      "question": "What courses are taught in Semester 3 of AI Data Science?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.5,
+          "top_hit": "AI Data Science :: FixedChunk (13.215)",
+          "answer_excerpt": "In Semester 3 of the Bachelor of Artificial Intelligence and Data Science Engineering program, the following courses are taught:\n\n- Advanced Statistics and Probabilities\n- Operating Systems\n- Artificial Intelligence\n- Digital Image Processi"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.3333333333333333,
+            "nDCG@5": 0.5
+          },
+          "passed": false,
+          "latency_ms": 2108.0,
+          "top_hit": "AI Data Science :: FixedChunk (0.688)",
+          "answer_excerpt": "In Semester 3 of the AI Data Science program, the following courses are taught:\n\n- Advanced Statistics and Probabilities\n- Operating Systems\n- Artificial Intelligence\n- Digital Image Processing and Analysis\n- Languages Fr / En\n- Elective 8 "
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.2,
+            "nDCG@5": 0.38685280723454163
+          },
+          "passed": true,
+          "latency_ms": 3590.9,
+          "top_hit": "AI Data Science :: Semester 8 (0.678)",
+          "answer_excerpt": "In Semester 3 of the AI Data Science program, the following courses are taught:\n\n- Technical Drawing\n- Introduction to Applied Mathematics\n- Project 1\n- Languages Fr & En\n- Elective 2 (choose one):\n  - Software Engineering\n  - Object-orient"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.2,
+            "nDCG@5": 0.38685280723454163
+          },
+          "passed": true,
+          "latency_ms": 1174.9,
+          "top_hit": "AI Data Science :: Semester 8 (0.680)",
+          "answer_excerpt": "In Semester 3 of the AI Data Science program, the following courses are taught:\n\n- Technical Drawing\n- Introduction to Applied Mathematics\n- Project 1\n- Languages Fr & En\n- Elective 2 (choose one):\n  - Software Engineering\n  - Object-orient"
+        }
+      }
+    },
+    {
+      "id": "C1_05",
+      "category": "Multi-Column Curriculum",
+      "question": "In which semester do Cybersecurity students take Penetration Testing and Ethical Hacking?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.1,
+          "top_hit": "Cybersecurity Communications :: FixedChunk (23.267)",
+          "answer_excerpt": "Students in the Cybersecurity and Communications Engineering program take \"Penetration Testing and Ethical Hacking\" in **Semester 5**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1420.7,
+          "top_hit": "Cybersecurity Communications :: FixedChunk (0.703)",
+          "answer_excerpt": "Students in the Cybersecurity and Communications Engineering program take \"Penetration Testing and Ethical Hacking\" in Semester 5."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3145.2,
+          "top_hit": "Cybersecurity Communications :: Semester 5 (0.673)",
+          "answer_excerpt": "Cybersecurity students take \"Penetration Testing and Ethical Hacking\" in Semester 5."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2612.2,
+          "top_hit": "Cybersecurity Communications :: Semester 5 (0.673)",
+          "answer_excerpt": "Cybersecurity students take \"Penetration Testing and Ethical Hacking\" in Semester 5."
+        }
+      }
+    },
+    {
+      "id": "C1_06",
+      "category": "Multi-Column Curriculum",
+      "question": "What courses are in Semester 7 of Cybersecurity and Communications Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 0.6,
+          "top_hit": "Cybersecurity Communications :: FixedChunk (11.382)",
+          "answer_excerpt": "In Semester 7 of the Cybersecurity and Communications Engineering program, the following courses are offered:\n\n- Network Security\n- Cloud Security and Virtualization\n- Blockchain Technologies\n- Incident Handling and Response\n- Graduation Pr"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2325.9,
+          "top_hit": "Cybersecurity Communications :: FixedChunk (0.700)",
+          "answer_excerpt": "In Semester 7 of the Cybersecurity and Communications Engineering program, the following courses are offered:\n\n- Network Security\n- Cloud Security and Virtualization\n- Blockchain Technologies\n- Incident Handling and Response\n- Graduation Pr"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1141.0,
+          "top_hit": "Cybersecurity Communications :: Semester 7 (0.766)",
+          "answer_excerpt": "In Semester 7 of the Cybersecurity and Communications Engineering program, the courses are:\n\n- Network Security\n- Cloud Security and Virtualization\n- Blockchain Technologies\n- Incident Handling and Response\n- Graduation Project 1\n- Elective"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3020.5,
+          "top_hit": "Cybersecurity Communications :: Semester 7 (0.766)",
+          "answer_excerpt": "In Semester 7 of Cybersecurity and Communications Engineering, the courses are:\n\n- Network Security\n- Cloud Security and Virtualization\n- Blockchain Technologies\n- Incident Handling and Response\n- Graduation Project 1\n- Elective 11\n- Advanc"
+        }
+      }
+    },
+    {
+      "id": "C1_07",
+      "category": "Multi-Column Curriculum",
+      "question": "What are the Elective 11 options in Embedded Systems and Robotics?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "Embedded Systems Robotics :: FixedChunk (15.878)",
+          "answer_excerpt": "The Elective 11 options for the Embedded Systems and Robotics specialization are:\n\n- Planning Techniques for Robotics\n- Mobile Robot Development\n- Intelligent Machines\n\nThese electives are typically offered in Semester 7."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 1924.3,
+          "top_hit": "Embedded Systems Robotics :: FixedChunk (0.724)",
+          "answer_excerpt": "The Elective 11 options for the Embedded Systems and Robotics specialization are:\n\n- Planning Techniques for Robotics\n- Mobile Robot Development\n- Intelligent Machines\n\nThese electives are typically offered in Semester 7 or Semester 8."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1970.8,
+          "top_hit": "Embedded Systems Robotics :: Semester 7 (0.675)",
+          "answer_excerpt": "The Elective 11 options for Embedded Systems and Robotics in Semester 7 are:\n\n- Planning Techniques for Robotics\n- Mobile Robot Development\n- Intelligent Machines"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1429.1,
+          "top_hit": "Embedded Systems Robotics :: Semester 7 (0.675)",
+          "answer_excerpt": "The Elective 11 options for Embedded Systems and Robotics in Semester 7 are:\n\n- Planning Techniques for Robotics\n- Mobile Robot Development\n- Intelligent Machines"
+        }
+      }
+    },
+    {
+      "id": "C1_08",
+      "category": "Multi-Column Curriculum",
+      "question": "Which semester covers Computer Vision and Cognitive Robotics in Embedded Systems?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.0,
+          "top_hit": "Embedded Systems Robotics :: FixedChunk (23.525)",
+          "answer_excerpt": "Computer Vision and Cognitive Robotics are covered in Semester 8 of the Embedded Systems and Robotics Engineering program."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1813.5,
+          "top_hit": "Embedded Systems Robotics :: FixedChunk (0.715)",
+          "answer_excerpt": "Computer Vision and Cognitive Robotics are covered in Semester 8 of the Embedded Systems and Robotics Engineering program."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1096.4,
+          "top_hit": "Embedded Systems Robotics :: Semester 8 (0.790)",
+          "answer_excerpt": "Computer Vision and Cognitive Robotics are covered in Semester 8 of the Embedded Systems Robotics specialization."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1671.0,
+          "top_hit": "Embedded Systems Robotics :: Semester 8 (0.791)",
+          "answer_excerpt": "Computer Vision and Cognitive Robotics are covered in Semester 8 of the Embedded Systems Robotics specialization."
+        }
+      }
+    },
+    {
+      "id": "C1_09",
+      "category": "Multi-Column Curriculum",
+      "question": "Which French partner universities are partnered with Mechanical and Mechatronics Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": false,
+          "latency_ms": 1.0,
+          "top_hit": "Mechanical Mechatronics :: FixedChunk (15.834)",
+          "answer_excerpt": "The French partner university for the Mechanical and Mechatronics Engineering program is the University of Haute Alsace."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 3893.5,
+          "top_hit": "Mechanical Mechatronics :: FixedChunk (0.696)",
+          "answer_excerpt": "The French partner universities for the Mechanical and Mechatronics Engineering program are the University of Haute Alsace and CY Cergy Paris University."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1489.4,
+          "top_hit": "Mechanical Mechatronics :: Program Facts (0.746)",
+          "answer_excerpt": "The French partner universities for the Mechanical and Mechatronics Engineering program at UFE are the University of Haute Alsace and CY Cergy Paris University."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 7585.7,
+          "top_hit": "Mechanical Mechatronics :: Program Facts (0.746)",
+          "answer_excerpt": "The French partner universities for the Mechanical and Mechatronics Engineering program at UFE are the University of Haute Alsace and CY Cergy Paris University."
+        }
+      }
+    },
+    {
+      "id": "C1_10",
+      "category": "Multi-Column Curriculum",
+      "question": "What courses are in Semester 6 of Mechanical and Mechatronics Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.3333333333333333,
+            "nDCG@5": 0.5
+          },
+          "passed": true,
+          "latency_ms": 0.7,
+          "top_hit": "Mechanical Mechatronics :: FixedChunk (14.566)",
+          "answer_excerpt": "The courses in Semester 6 of the Mechanical and Mechatronics Engineering program are:\n\n- Control 1\n- Thermodynamics 2\n- Design 1\n- Mechanical Manufacturing 2\n- Production Planning & Maintenance\n- Languages Fr & En\n- Summer Internship"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": false,
+          "latency_ms": 1039.8,
+          "top_hit": "Mechanical Mechatronics :: FixedChunk (0.744)",
+          "answer_excerpt": "The courses in Semester 6 of the Mechanical and Mechatronics Engineering program are:\n\n- Mathematics 1\n- Physical Mechanics\n- Waves and Electromagnetism\n- Introduction to Programming\n- Eco design\n- French Language\n- English Language"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1315.4,
+          "top_hit": "Mechanical Mechatronics :: Semester 6 (0.832)",
+          "answer_excerpt": "The courses in Semester 6 of Mechanical and Mechatronics Engineering are:\n\n- Control 1\n- Thermodynamics 2\n- Design 1\n- Mechanical Manufacturing 2\n- Production Planning & Maintenance\n- Languages Fr & En\n- Summer Internship"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1656.9,
+          "top_hit": "Mechanical Mechatronics :: Semester 6 (0.832)",
+          "answer_excerpt": "In Semester 6 of Mechanical and Mechatronics Engineering, the courses are:\n\n- Control 1\n- Thermodynamics 2\n- Design 1\n- Mechanical Manufacturing 2\n- Production Planning & Maintenance\n- Languages Fr & En\n- Summer Internship"
+        }
+      }
+    },
+    {
+      "id": "C1_11",
+      "category": "Multi-Column Curriculum",
+      "question": "What are the French language level requirements for Urban Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.2,
+            "nDCG@5": 0.38685280723454163
+          },
+          "passed": true,
+          "latency_ms": 0.9,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (15.050)",
+          "answer_excerpt": "The French language level requirements for the Urban Engineering program at UFE are:\n\n- French B1 before Semester 5\n- French B2 before Semester 7\n\nThese requirements are mandatory to validate the year."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 3538.2,
+          "top_hit": "Urban Engineering :: FixedChunk (0.785)",
+          "answer_excerpt": "The French language requirements for the Urban Engineering program at UFE are:\n\n- French B1 before Semester 5\n- French B2 before Semester 7\n\nAdditionally, French and English language courses are mandatory to validate each year."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2206.0,
+          "top_hit": "Urban Engineering :: Program Facts (0.775)",
+          "answer_excerpt": "The French language requirements for the Urban Engineering program are:\n\n- French B1 before Semester 5\n- French B2 before Semester 7\n\nThese levels are mandatory to validate the respective years."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1417.8,
+          "top_hit": "Urban Engineering :: Program Facts (0.775)",
+          "answer_excerpt": "The French language requirements for the Urban Engineering program are:\n\n- French B1 before Semester 5\n- French B2 before Semester 7\n\nThese language levels are mandatory to validate the respective years."
+        }
+      }
+    },
+    {
+      "id": "C1_12",
+      "category": "Multi-Column Curriculum",
+      "question": "What happens in Semester 10 of Urban Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 1.0,
+          "top_hit": "Urban Engineering :: FixedChunk (11.613)",
+          "answer_excerpt": "In Semester 10 of the Urban Engineering program, the following courses are offered:\n\n- Architectural Design 6\n- Landscape Design 2\n- Construction Durable-Construction in Buildings 4\n- Context-Based Urban Design 2\n- Management of Urban Space"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1227.6,
+          "top_hit": "Urban Engineering :: FixedChunk (0.646)",
+          "answer_excerpt": "In Semester 10 of the Urban Engineering program, the following courses are offered:\n\n- Architectural Design 6\n- Landscape Design 2\n- Construction Durable-Construction in Buildings 4\n- Context-Based Urban Design 2\n- Management of Urban Space"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3461.7,
+          "top_hit": "Urban Engineering :: Semester 10 (0.750)",
+          "answer_excerpt": "In Semester 10 of the Urban Engineering program, students undertake the following:\n\n- Internship\n- Preparation for the TFE Internship and for Employment\n- TFE Internship (EIVP de Paris/UFE)\n- EIVP - Engineering Degree - 1 Year"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1268.0,
+          "top_hit": "Urban Engineering :: Semester 10 (0.750)",
+          "answer_excerpt": "In Semester 10 of the Urban Engineering program, students undertake the following:\n\n- Internship\n- Preparation for the TFE Internship and for Employment\n- TFE Internship (EIVP de Paris/UFE)\n- EIVP - Engineering Degree - 1 Year"
+        }
+      }
+    },
+    {
+      "id": "C2_01",
+      "category": "Vectorized PDF (Architecture)",
+      "question": "What are the three concentrations in Architectural Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.8,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (10.085)",
+          "answer_excerpt": "The Bachelor of Architectural Engineering program at UFE includes the following concentrations:\n\n1. Architectural Design and Right-Tech Construction\n2. Fundamentals and History of Art and Architecture\n3. Urban Landscape\n\nThese concentration"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 2479.9,
+          "top_hit": "Urban Engineering :: FixedChunk (0.516)",
+          "answer_excerpt": "The Urban Engineering program at UFE has three concentrations:\n\n1. Infrastructure and Mobility Engineer\n2. Sustainability and Energy Transition Specialist\n3. Environmental and Climate Resilience Consultant\n\nThese concentrations prepare grad"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1273.2,
+          "top_hit": "Architecture Engineering :: Overview & Why Study (0.649)",
+          "answer_excerpt": "The Bachelor of Architectural Engineering program at UFE offers three concentrations:\n\n1. Architectural and City Rehabilitation\n2. Experimental Design Processes\n3. Contextual Planning\n\nEnrollment in these concentrations requires the complet"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1893.5,
+          "top_hit": "Architecture Engineering :: Overview & Why Study (0.649)",
+          "answer_excerpt": "The Bachelor of Architectural Engineering program at UFE offers three concentrations:\n\n1. Architectural and City Rehabilitation\n2. Experimental Design Processes\n3. Contextual Planning\n\nEach concentration requires the completion of core and "
+        }
+      }
+    },
+    {
+      "id": "C2_02",
+      "category": "Vectorized PDF (Architecture)",
+      "question": "How long is the mandatory construction site internship in Semester 2 of Architectural Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 1.0,
+          "top_hit": "Urban Engineering :: FixedChunk (26.063)",
+          "answer_excerpt": "The mandatory construction site internship in Semester 2 of Architectural Engineering is 4 weeks long."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 1985.5,
+          "top_hit": "Urban Engineering :: FixedChunk (0.595)",
+          "answer_excerpt": "The mandatory construction site internship in Semester 2 of Architectural Engineering is 4 weeks long."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1318.3,
+          "top_hit": "Architecture Engineering :: Semester 2 (0.839)",
+          "answer_excerpt": "The mandatory construction site internship in Semester 2 of Architectural Engineering is four weeks long."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1343.4,
+          "top_hit": "Architecture Engineering :: Semester 2 (0.839)",
+          "answer_excerpt": "The mandatory construction site internship in Semester 2 of Architectural Engineering is four weeks long."
+        }
+      }
+    },
+    {
+      "id": "C2_03",
+      "category": "Vectorized PDF (Architecture)",
+      "question": "How many weeks is the mandatory consultant agency internship in Semester 6 of Architectural Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.7,
+          "top_hit": "Urban Engineering :: FixedChunk (22.474)",
+          "answer_excerpt": "The mandatory consultant agency internship in Semester 6 of Architectural Engineering is 6 weeks long."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 7530.2,
+          "top_hit": "Urban Engineering :: FixedChunk (0.582)",
+          "answer_excerpt": "The mandatory consultant agency internship in Semester 6 of Architectural Engineering is 4 weeks long."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 7798.2,
+          "top_hit": "Architecture Engineering :: Semester 6 (0.844)",
+          "answer_excerpt": "The mandatory consultant agency internship in Semester 6 of Architectural Engineering is six weeks long."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2683.7,
+          "top_hit": "Architecture Engineering :: Semester 6 (0.844)",
+          "answer_excerpt": "The mandatory consultant agency internship in Semester 6 of Architectural Engineering is six weeks long."
+        }
+      }
+    },
+    {
+      "id": "C2_04",
+      "category": "Vectorized PDF (Architecture)",
+      "question": "Which French school of architecture partners with UFE for Architectural Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.7,
+          "top_hit": "Urban Engineering :: FixedChunk (10.894)",
+          "answer_excerpt": "The French partner university for the Architectural Engineering program at UFE is EIVP - Engineering Degree (EIVP de Paris/UFE)."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 684.8,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.701)",
+          "answer_excerpt": "The French school of architecture that partners with UFE for Architectural Engineering is **EIVP de Paris**."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 1314.8,
+          "top_hit": "Architecture Engineering :: Program Facts (0.738)",
+          "answer_excerpt": "The French partner university for the Architectural Engineering program at UFE is Gustave Eiffel University."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.3333333333333333,
+            "nDCG@5": 0.5
+          },
+          "passed": true,
+          "latency_ms": 985.8,
+          "top_hit": "Architecture Engineering :: Program Facts (0.738)",
+          "answer_excerpt": "The Bachelor of Architectural Engineering program at UFE is offered in partnership with École d'architecture de la ville & des territoires Paris-Est (Ensa Paris-Est), which is a member of Gustave Eiffel University."
+        }
+      }
+    },
+    {
+      "id": "C2_05",
+      "category": "Vectorized PDF (Architecture)",
+      "question": "Which research laboratory at UFE supports the Architectural Engineering program?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (12.188)",
+          "answer_excerpt": "The Terre-Pierre Laboratory at UFE supports research in areas that may align with the Architectural Engineering program, particularly in sustainability and green technologies. For more specific details, please contact the relevant departmen"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 1371.3,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.626)",
+          "answer_excerpt": "The Terre-Pierre Laboratory at UFE supports research in strategic areas, including those relevant to the Architectural Engineering program."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 6549.3,
+          "top_hit": "UFE Overview And Governance :: What Makes UFE Unique, Research & New Campus (0.659)",
+          "answer_excerpt": "The Architectural Engineering program at UFE is supported by the **Terre-Pierre Laboratory**, which focuses on habitat transformation and ecological architecture."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 1299.7,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.427)",
+          "answer_excerpt": "The Architectural Engineering program at UFE is supported by the **Terre-Pierre Laboratory**, which focuses on habitat transformation and ecological architecture. This laboratory is part of the multidisciplinary research labs at UFE, which "
+        }
+      }
+    },
+    {
+      "id": "C2_06",
+      "category": "Vectorized PDF (Architecture)",
+      "question": "What courses are in Semester 1 of Architectural Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 1.3,
+          "top_hit": "Urban Engineering :: FixedChunk (10.758)",
+          "answer_excerpt": "In Semester 1 of Architectural Engineering, the courses are:\n\n- Architectural Design and Right-Tech Construction-1\n- Fundamentals and History of Art and Architecture 1\n- Urban Landscape\n- Principals of Architectural Representation 1\n- Mathe"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 4968.4,
+          "top_hit": "Urban Engineering :: FixedChunk (0.619)",
+          "answer_excerpt": "In Semester 1 of Architectural Engineering, the courses are:\n\n- Mathematics 2\n- Chemistry\n- Fundamentals and History of Art and Architecture 2\n- Fundamentals of Contemporary Architecture\n- Principals of Architectural Representation 2\n- Desi"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1847.2,
+          "top_hit": "Architecture Engineering :: Semester 1 (0.818)",
+          "answer_excerpt": "In Semester 1 of Architectural Engineering, the courses are:\n\n- Architectural Design and Right Tech Construction 1\n- Fundamentals and History of Art and Architecture 1\n- Urban Landscape\n- Principles of Architectural Representation 1\n- Mathe"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1190.7,
+          "top_hit": "Architecture Engineering :: Semester 1 (0.818)",
+          "answer_excerpt": "In Semester 1 of Architectural Engineering, the courses are:\n\n- Architectural Design and Right Tech Construction 1\n- Fundamentals and History of Art and Architecture 1\n- Urban Landscape\n- Principles of Architectural Representation 1\n- Mathe"
+        }
+      }
+    },
+    {
+      "id": "C3_01",
+      "category": "Multilingual Campus Directory",
+      "question": "Where is the office of the Head of Architecture Engineering?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.2,
+          "top_hit": "Campus Directory :: FixedChunk (15.930)",
+          "answer_excerpt": "The office of the Head of Architecture Engineering is in **Room 232** on the **2nd floor** of the Faculty section in the Main Campus Building. It is accessible via the **Zone 230-236 Corridor**, near **Room 231** and **Room 233**. The occup"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": false,
+          "latency_ms": 796.0,
+          "top_hit": "Campus Directory :: FixedChunk (0.599)",
+          "answer_excerpt": "The office of the Head of Architecture Engineering is in **Room 231** on the 2nd floor of the Main Campus Building. It is located in the Zone 230-236 Corridor, near Room 230 and Room 232."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2234.5,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.631)",
+          "answer_excerpt": "The office of the Head of Architecture Engineering is in **Room 233** on the **second floor** of the Main Campus Building. It is located in the **Zone 230-236 Corridor**, near **Room 232** and **Room 234**. The occupant is **Prof. Aida Naye"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1266.4,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.631)",
+          "answer_excerpt": "The office of the Head of Architecture Engineering is in **Room 233** on the **second floor** of the Main Campus Building. It is located in the **Zone 230-236 Corridor**, near **Room 232** and **Room 234**. The occupant is **Prof. Aida Naye"
+        }
+      }
+    },
+    {
+      "id": "C3_02",
+      "category": "Multilingual Campus Directory",
+      "question": "Where is the Career Center office and who is its director?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": false,
+          "latency_ms": 1.2,
+          "top_hit": "Campus Directory :: FixedChunk (14.448)",
+          "answer_excerpt": "The Career Center & Professional Development Office is located in **Room 110** on the **1st floor** of the Main Campus Building. The director is **Dr. Doaa Soliman**. The office is near **Room 112** and **Room 108** and can be accessed via "
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": false,
+          "latency_ms": 2503.1,
+          "top_hit": "Campus Directory :: FixedChunk (0.652)",
+          "answer_excerpt": "The Career Center & Professional Development Office is located in **Room 110** on the **1st floor** of the Main Campus Building. The director is **Dr. Doaa Soliman**. The office is accessible via the Main Corridor and is near Room 112 and R"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 11227.2,
+          "top_hit": "Campus Directory :: First Floor (Floor 1) — Academic, Career & Language Admin Offices (Rooms 105–112) (0.606)",
+          "answer_excerpt": "The Career Center office is located in **Room 108** on the **First Floor (Floor 1)** of the Main Campus Building. The director of the Career Center is **Mr. Ehab Barsoum**. The office is accessible via the Main Corridor and is near **Room 1"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 4418.5,
+          "top_hit": "Campus Directory :: First Floor (Floor 1) — Academic, Career & Language Admin Offices (Rooms 105–112) (0.606)",
+          "answer_excerpt": "The Career Center office is located in **Room 108** on the **First Floor (Floor 1)** of the Main Campus Building. The director of the Career Center is **Mr. Ehab Barsoum**. The office is accessible via the Main Corridor and is near **Room 1"
+        }
+      }
+    },
+    {
+      "id": "C3_03",
+      "category": "Multilingual Campus Directory",
+      "question": "What is Lab 202 used for and which floor is it on?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.3333333333333333,
+            "nDCG@5": 0.5
+          },
+          "passed": true,
+          "latency_ms": 0.6,
+          "top_hit": "Campus Directory :: FixedChunk (11.750)",
+          "answer_excerpt": "Lab 202 is used for Embedded Systems, Automatic Control & Cybersecurity (TIC341, TIC342, TIC351, TIC352) and is located on the **second floor (Floor 2)** of the Main Campus Building. It is near Room 203 and accessible via the Main Corridor."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 17182.5,
+          "top_hit": "Campus Directory :: FixedChunk (0.667)",
+          "answer_excerpt": "Lab 202 is used for Embedded Systems, Automatic Control, and Cybersecurity courses (TIC341, TIC342, TIC351, TIC352) and is located on the **second floor (Floor 2)** of the Main Campus Building. It is near Room 203 and accessible via the Mai"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1847.9,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.727)",
+          "answer_excerpt": "Lab 202 is the Embedded Systems, Automatic Control & Cybersecurity Lab (TIC341, TIC342, TIC351, TIC352) and it is located on the second floor (Floor 2) of the Main Campus Building. It is accessible via the Main Corridor and is near Room 203"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 8087.6,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.727)",
+          "answer_excerpt": "Lab 202 is the **Embedded Systems, Automatic Control & Cybersecurity Lab** (TIC341, TIC342, TIC351, TIC352) and is located on the **second floor (Floor 2)** of the Main Campus Building. It is accessible via the Main Corridor and is near Roo"
+        }
+      }
+    },
+    {
+      "id": "C3_04",
+      "category": "Multilingual Campus Directory",
+      "question": "فين مكتب رئيسة قسم تكنولوجيا المعلومات والاتصالات؟",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.4,
+          "top_hit": "Campus Directory :: FixedChunk (21.622)",
+          "answer_excerpt": "مكتب رئيسة قسم تكنولوجيا المعلومات والاتصالات يقع في **غرفة 236** في الطابق الثاني من مبنى الحرم الجامعي الرئيسي. يمكن الوصول إليه عبر ممر منطقة 230-236، بالقرب من غرفة 235 و237."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 5292.6,
+          "top_hit": "Campus Directory :: FixedChunk (0.482)",
+          "answer_excerpt": "مكتب رئيسة قسم تكنولوجيا المعلومات والاتصالات (Prof. Sherin Moussa) يقع في **غرفة 236** في الطابق الثاني من مبنى الحرم الجامعي الرئيسي. يمكن الوصول إليه عبر ممر منطقة 230-236، بالقرب من غرفة 235 و237."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2927.9,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.581)",
+          "answer_excerpt": "مكتب رئيسة قسم تكنولوجيا المعلومات والاتصالات يقع في **غرفة 236** في الطابق الثاني من مبنى الحرم الجامعي الرئيسي. يمكن الوصول إليه عبر ممر منطقة 230-236، بالقرب من غرفة 235 و237."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1413.6,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.581)",
+          "answer_excerpt": "مكتب رئيسة قسم تكنولوجيا المعلومات والاتصالات يقع في **غرفة 236** في الطابق الثاني (Floor 2) من مبنى الحرم الجامعي الرئيسي. يمكن الوصول إليه عبر ممر منطقة 230-236، بالقرب من غرفة 235 و237."
+        }
+      }
+    },
+    {
+      "id": "C3_05",
+      "category": "Multilingual Campus Directory",
+      "question": "Who is Dr. Jean-Guy Sarkis and where is his office?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.0,
+          "top_hit": "Campus Directory :: FixedChunk (18.770)",
+          "answer_excerpt": "Dr. Jean-Guy Sarkis is the Provost / Directeur des Études at UFE. His office is located in Room 223 on the 2nd floor of the Main Campus Building. This room is accessible via the Main Corridor and is near Room 222 and Room 224."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 2420.5,
+          "top_hit": "Campus Directory :: FixedChunk (0.567)",
+          "answer_excerpt": "Dr. Jean-Guy Sarkis is the Provost / Directeur Des Études at UFE. His office is located in **Room 223** on the **2nd floor** of the Main Campus Building. This office is part of the **Office of the Provost & Director of Studies** and is acce"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1117.1,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Provost, International Relations & Faculty Offices (Rooms 217–231) (0.550)",
+          "answer_excerpt": "Dr. Jean-Guy Sarkis is the Provost / Directeur des Études at UFE. His office is located in **Room 223** on the **second floor** of the Main Campus Building. This room is accessible via the **Main Corridor** and is near **Room 222** and **Ro"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1084.9,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Provost, International Relations & Faculty Offices (Rooms 217–231) (0.550)",
+          "answer_excerpt": "Dr. Jean-Guy Sarkis is the Provost / Directeur des Études at UFE. His office is located in **Room 223** on the **second floor** of the Main Campus Building. This room is accessible via the **Main Corridor** and is near **Room 222** and **Ro"
+        }
+      }
+    },
+    {
+      "id": "C3_06",
+      "category": "Multilingual Campus Directory",
+      "question": "Where is the Fluids Mechanics laboratory located?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.3,
+          "top_hit": "Campus Directory :: FixedChunk (13.565)",
+          "answer_excerpt": "The Fluids Mechanics Laboratory (Lab_Poiseuille) is located on the 2nd floor of the Main Campus Building. It is accessible via the Main Corridor and is near the Engineering Wing."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1668.8,
+          "top_hit": "Campus Directory :: FixedChunk (0.598)",
+          "answer_excerpt": "The Fluids Mechanics Laboratory (Lab Poiseuille) is located on the second floor (Floor 2) of the Main Campus Building. It is accessible via the Main Corridor and is near the Engineering Wing."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2384.5,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.580)",
+          "answer_excerpt": "The Fluids Mechanics Lab (Lab_Poiseuille) is located on the second floor (Floor 2) of the Main Campus Building. It is accessible via the Main Corridor and is near the Engineering Wing. The full name of the lab is **Jean-Leonard Poiseuille —"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2297.1,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.580)",
+          "answer_excerpt": "The Fluids Mechanics Laboratory (Lab_Poiseuille) is located on the second floor (Floor 2) of the Main Campus Building. It is accessible via the Main Corridor, near the Engineering Wing. The full details are:\n\n- **Lab_Poiseuille** (Labs | Ma"
+        }
+      }
+    },
+    {
+      "id": "C3_07",
+      "category": "Multilingual Campus Directory",
+      "question": "Where is the Student Well-Being and Psychological Counseling office?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "Campus Directory :: FixedChunk (34.376)",
+          "answer_excerpt": "The Student Well-Being & Psychological Counseling Office is located in **Room 238** on the **2nd floor** of the Main Campus Building. It is accessible via the **Main Corridor** and is near **Room 237**. The office is managed by **Ms. Eman S"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2164.7,
+          "top_hit": "Campus Directory :: FixedChunk (0.677)",
+          "answer_excerpt": "The Student Well-Being & Psychological Counseling Office is located in **Room 238** on the **2nd floor** of the Main Campus Building. It is accessible via the Main Corridor and is near **Room 237**. The office is managed by **Ms. Eman Sobhy"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3085.8,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.511)",
+          "answer_excerpt": "The Student Well-Being and Psychological Counseling office is located in **Room 238** on the **second floor** of the Main Campus Building. It is near **Room 237** and accessible via the **Main Corridor**. The office is managed by **Ms. Eman"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 5085.5,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.507)",
+          "answer_excerpt": "The Student Well-Being and Psychological Counseling office is located in **Room 238** on the **second floor** of the Main Campus Building. It is near **Room 237** and accessible via the **Main Corridor**. The office is managed by **Ms. Eman"
+        }
+      }
+    },
+    {
+      "id": "C3_08",
+      "category": "Multilingual Campus Directory",
+      "question": "فين المدرج الرئيسي في الجامعة؟",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "Campus Directory :: FixedChunk (8.254)",
+          "answer_excerpt": "المدرج الرئيسي (Amphitheatre) يقع في الطابق الأرضي (Floor 0) من مبنى الجامعة الرئيسي. يمكنك الوصول إليه من خلال ساحة الطابق الأرضي (Ground Floor Plaza) بالقرب من اللوبي الرئيسي (Main Lobby)."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 4664.0,
+          "top_hit": "Campus Directory :: FixedChunk (0.426)",
+          "answer_excerpt": "المدرج الرئيسي (Amphitheatre) يقع في الطابق الأرضي (Floor 0) من مبنى الجامعة الرئيسي. يمكنك الوصول إليه عبر ساحة الطابق الأرضي (Ground Floor Plaza) بالقرب من اللوبي الرئيسي (Main Lobby)."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3562.8,
+          "top_hit": "Campus Directory :: Ground Floor (Floor 0) — Lectures & Labs (0.558)",
+          "answer_excerpt": "المدرج الرئيسي (Amphitheatre) يقع في الطابق الأرضي (Floor 0) من مبنى الجامعة الرئيسي. يمكنك الوصول إليه عبر ساحة الطابق الأرضي (Ground Floor Plaza) بالقرب من الفoyer الرئيسي (Main Lobby)."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2808.5,
+          "top_hit": "Campus Directory :: Ground Floor (Floor 0) — Lectures & Labs (0.558)",
+          "answer_excerpt": "المدرج الرئيسي (Amphitheatre) يقع في الطابق الأرضي (Floor 0) من مبنى الجامعة الرئيسي. يمكنك الوصول إليه عبر ساحة الطابق الأرضي (Ground Floor Plaza) بالقرب من الفoyer الرئيسي (Main Lobby)."
+        }
+      }
+    },
+    {
+      "id": "C3_09",
+      "category": "Multilingual Campus Directory",
+      "question": "Où se trouve le bureau de la directrice du centre de langues ?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.4,
+          "top_hit": "Urban Engineering :: FixedChunk (12.711)",
+          "answer_excerpt": "Le bureau de la directrice du centre de langues se trouve au 37 Ismailia Desert Road, Al Shorouk City, Cairo 11837, Egypt. Pour plus de détails, veuillez contacter Student Affairs ou appelez le 17054."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": false,
+          "latency_ms": 1940.7,
+          "top_hit": "Campus Directory :: FixedChunk (0.639)",
+          "answer_excerpt": "Le bureau de la directrice du centre de langues se trouve dans la **salle 110** (bureau de la directrice du centre de langues) au **1er étage** (étage 1) du bâtiment principal du campus. Accès : couloir principal. Salles voisines : salle 11"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2107.2,
+          "top_hit": "Campus Directory :: First Floor (Floor 1) — Academic, Career & Language Admin Offices (Rooms 105–112) (0.650)",
+          "answer_excerpt": "Le bureau de la directrice du centre de langues se trouve au **1er étage (Floor 1)** dans la **Room 110**. Elle s'appelle **Dr. Doaa Soliman**. Ce bureau est situé dans le couloir principal, près de la **Lab 109** et de la **Room 108**."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 4729.4,
+          "top_hit": "Campus Directory :: First Floor (Floor 1) — Academic, Career & Language Admin Offices (Rooms 105–112) (0.650)",
+          "answer_excerpt": "Le bureau de la directrice du centre de langues, Dr. Doaa Soliman, se trouve au **Room 110** (C110), au premier étage (Floor 1) du bâtiment principal du campus. Vous pouvez y accéder par le couloir principal. Les bureaux à proximité incluen"
+        }
+      }
+    },
+    {
+      "id": "C3_10",
+      "category": "Multilingual Campus Directory",
+      "question": "Which room houses the Pierre-Simon Laplace Automation Lab?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.4,
+          "top_hit": "Campus Directory :: FixedChunk (24.406)",
+          "answer_excerpt": "The Pierre-Simon Laplace — Automation Lab is located in **Room 226** on the **2nd floor** of the Main Campus Building. It is near Room 225 and Room 227B, accessible via the Main Corridor."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2600.3,
+          "top_hit": "Campus Directory :: FixedChunk (0.748)",
+          "answer_excerpt": "The Pierre-Simon Laplace — Automation Lab is located in **Room 226** on the **second floor** of the Main Campus Building. It is accessible via the main corridor and is near Room 225 and Room 227B."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3601.5,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.745)",
+          "answer_excerpt": "The Pierre-Simon Laplace Automation Lab is located in **Room 226** on the second floor (Floor 2) of the Main Campus Building. It is accessible via the Main Corridor and is near Room 225 and Room 227B."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1787.6,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Labs (0.745)",
+          "answer_excerpt": "The Pierre-Simon Laplace — Automation Lab is located in **Room 226** on the **second floor (Floor 2)** of the Main Campus Building. It is accessible via the **Main Corridor** and is near **Room 225** and **Room 227B**."
+        }
+      }
+    },
+    {
+      "id": "C4_01",
+      "category": "Web Portal & Admissions",
+      "question": "What is the annual tuition fee in EGP for AI Data Science Engineering in 2026-2027?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.5,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (26.000)",
+          "answer_excerpt": "The annual tuition fee for Egyptian students in the **Artificial Intelligence and Data Science Engineering** program for the academic year 2026–2027 is **180,000 EGP**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.2,
+            "nDCG@5": 0.38685280723454163
+          },
+          "passed": true,
+          "latency_ms": 2379.0,
+          "top_hit": "AI Data Science :: FixedChunk (0.645)",
+          "answer_excerpt": "The annual tuition fee for AI Data Science Engineering (Engineering & Architecture) in 2026-2027 is **180,000 EGP** for Egyptian students."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 2316.6,
+          "top_hit": "AI Data Science :: Overview & Why Study (0.663)",
+          "answer_excerpt": "The annual tuition fee for AI Data Science Engineering (Engineering & Architecture) in 2026-2027 is **180,000 EGP** for Egyptian students."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.2,
+            "nDCG@5": 0.38685280723454163
+          },
+          "passed": true,
+          "latency_ms": 4687.3,
+          "top_hit": "AI Data Science :: Overview & Why Study (0.663)",
+          "answer_excerpt": "The annual tuition fee for AI Data Science Engineering (under Engineering & Architecture) in 2026-2027 is **180,000 EGP** for Egyptian students."
+        }
+      }
+    },
+    {
+      "id": "C4_02",
+      "category": "Web Portal & Admissions",
+      "question": "What are the monthly fees for a Single Room and a Double Room in UFE dorms?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 1.6,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (23.094)",
+          "answer_excerpt": "The monthly fees for UFE dorms are as follows:\n\n- **Single Room:** 8,500 EGP per month (68,000 EGP per year)\n- **Double Room:** 5,500 EGP per month (44,000 EGP per year)\n\nThese fees cover 8 months of rent plus 1 month of refundable insuranc"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2126.4,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.748)",
+          "answer_excerpt": "The monthly fees for UFE dorms are as follows:\n\n- **Single Room:** 8,500 EGP per month\n- **Double Room:** 5,500 EGP per month"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2191.0,
+          "top_hit": "UFE Admissions And Fees :: Student Housing & Dorms Fees (0.889)",
+          "answer_excerpt": "The monthly fees for UFE dorms are as follows:\n\n- **Single Room:** 8,500 EGP per month (68,000 EGP per year)\n- **Double Room:** 5,500 EGP per month (44,000 EGP per year)\n\nThese fees cover 8 months of rent plus 1 month of refundable insuranc"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 2142.0,
+          "top_hit": "Campus Directory :: First Floor (Floor 1) — HR, Finance & Communications Offices (Rooms 113–118) (0.362)",
+          "answer_excerpt": "The monthly fees for UFE dorms are as follows:\n\n- **Single Room:** 8,500 EGP per month (68,000 EGP per year)\n- **Double Room:** 5,500 EGP per month (44,000 EGP per year)\n\nThese fees cover 8 months of rent plus 1 month of refundable insuranc"
+        }
+      }
+    },
+    {
+      "id": "C4_03",
+      "category": "Web Portal & Admissions",
+      "question": "What high school score gets a 100% full merit scholarship for Egyptian national certificate students?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (33.301)",
+          "answer_excerpt": "To receive a 100% full merit scholarship for Egyptian National Certificate students, you need to achieve a high school score of **95% and above**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1859.4,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.715)",
+          "answer_excerpt": "To receive a 100% full merit scholarship for Egyptian National Certificate students, you need to achieve a high school score of **95% and above**."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2951.8,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Scholarships (Merit & Sports — 2026–2027) (0.696)",
+          "answer_excerpt": "To receive a **100% full merit scholarship** for Egyptian National Certificate students at UFE, you need a high school score of **95% and above**. This applies to freshman students entering Bachelor's programs in the 2026–2027 academic year"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2897.4,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Scholarships (Merit & Sports — 2026–2027) (0.696)",
+          "answer_excerpt": "For Egyptian National Certificate students, a high school score of **95% and above** qualifies for a **full scholarship (100%)** in UFE's Bachelor's programs."
+        }
+      }
+    },
+    {
+      "id": "C4_04",
+      "category": "Web Portal & Admissions",
+      "question": "Who is the President of UFE and who is the President of the Board of Trustees?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.7,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (28.998)",
+          "answer_excerpt": "The President of UFE is **Prof. Mohamed Rochdi**, and the President of the Board of Trustees is **Mr. Mounir Fakhry Abdelnour**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1178.6,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.729)",
+          "answer_excerpt": "The President of UFE is **Prof. Mohamed Rochdi**. The President of the Board of Trustees is **Mr. Mounir Fakhry Abdelnour**."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 5535.2,
+          "top_hit": "UFE Overview And Governance :: UFE Presidency & Executive Committee (0.792)",
+          "answer_excerpt": "The President of UFE is **Prof. Mohamed Rochdi**, and the President of the Board of Trustees is **Mr. Mounir Fakhry Abdelnour**."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.2,
+            "nDCG@5": 0.38685280723454163
+          },
+          "passed": true,
+          "latency_ms": 3529.3,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Provost, International Relations & Faculty Offices (Rooms 217–231) (0.387)",
+          "answer_excerpt": "The President of UFE is **Prof. Mohamed Rochdi**, and the President of the Board of Trustees is **Mr. Mounir Fakhry Abdelnour**."
+        }
+      }
+    },
+    {
+      "id": "C4_05",
+      "category": "Web Portal & Admissions",
+      "question": "Which French university partners with UFE for the Bachelor of Digital Marketing?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.3,
+          "top_hit": "UFE Other Bachelor Programs :: FixedChunk (12.713)",
+          "answer_excerpt": "The French partner university for the Bachelor of Digital Marketing at UFE is **IUT de Blois — Université de Tours**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1745.9,
+          "top_hit": "UFE Other Bachelor Programs :: FixedChunk (0.736)",
+          "answer_excerpt": "The French partner university for the Bachelor of Digital Marketing program at UFE is **IUT de Blois — Université de Tours**."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3979.9,
+          "top_hit": "UFE Other Bachelor Programs :: Bachelor of Digital Marketing (0.791)",
+          "answer_excerpt": "The French partner university for the Bachelor of Digital Marketing at UFE is **IUT de Blois — Université de Tours**."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2625.8,
+          "top_hit": "UFE Other Bachelor Programs :: Bachelor of Digital Marketing (0.791)",
+          "answer_excerpt": "The French partner university for the Bachelor of Digital Marketing at UFE is **IUT de Blois — Université de Tours**."
+        }
+      }
+    },
+    {
+      "id": "C4_06",
+      "category": "Web Portal & Admissions",
+      "question": "Which French institution partners with UFE for the Master's in Computer Networks and IoT Systems?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.9,
+          "top_hit": "UFE Master Programs :: FixedChunk (17.139)",
+          "answer_excerpt": "The Master's in Computer Networks and IoT Systems at UFE is offered in partnership with **Le CNAM** (*Conservatoire National des Arts et Métiers*, France)."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2166.6,
+          "top_hit": "UFE Master Programs :: FixedChunk (0.768)",
+          "answer_excerpt": "The Master's Degree in Computer Networks and IoT Systems is offered in partnership with **Le CNAM** (*Conservatoire National des Arts et Métiers*, France)."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2368.2,
+          "top_hit": "UFE Master Programs :: Master's Degree in Computer Networks and IoT Systems (0.785)",
+          "answer_excerpt": "The Master's in Computer Networks and IoT Systems at UFE is offered in partnership with **Le CNAM** (*Conservatoire National des Arts et Métiers*, France)."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2905.9,
+          "top_hit": "UFE Master Programs :: Master's Degree in Computer Networks and IoT Systems (0.785)",
+          "answer_excerpt": "The French partner university for the Master's in Computer Networks and IoT Systems at UFE is **Le CNAM** (*Conservatoire National des Arts et Métiers*)."
+        }
+      }
+    },
+    {
+      "id": "C4_07",
+      "category": "Web Portal & Admissions",
+      "question": "How long is the Bachelor of Smart Energy Management & Innovation and who is the Head of Program?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.5,
+          "top_hit": "UFE Other Bachelor Programs :: FixedChunk (16.763)",
+          "answer_excerpt": "The Bachelor of Smart Energy Management & Innovation is a **3-year program** (Bac+3, 180 ECTS). The Head of Program is **Dr. Rania Elanwar** (`rania.elanwar@ufe.edu.eg`)."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3937.6,
+          "top_hit": "UFE Other Bachelor Programs :: FixedChunk (0.694)",
+          "answer_excerpt": "The Bachelor of Smart Energy Management & Innovation is a **3-year program (Bac+3, 180 ECTS)**. The Head of Program is **Dr. Rania Elanwar** (`rania.elanwar@ufe.edu.eg`)."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3161.2,
+          "top_hit": "UFE Other Bachelor Programs :: Bachelor of Smart Energy Management & Innovation (BUT) (0.754)",
+          "answer_excerpt": "The Bachelor of Smart Energy Management & Innovation is a 3-year program (Bac+3, 180 ECTS). The Head of Program is Dr. Rania Elanwar (`rania.elanwar@ufe.edu.eg`)."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 1783.6,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Department Heads, Deans, Pure Math & Student Services (Rooms 232–238) (0.341)",
+          "answer_excerpt": "The Bachelor of Smart Energy Management & Innovation is a 3-year program (Bac+3, 180 ECTS), and the Head of Program is Dr. Rania Elanwar."
+        }
+      }
+    },
+    {
+      "id": "C4_08",
+      "category": "Web Portal & Admissions",
+      "question": "What is UFE's EGP IBAN at Crédit Agricole for paying undergraduate application fees?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.6,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (26.803)",
+          "answer_excerpt": "The EGP IBAN for paying undergraduate application fees at Crédit Agricole is:\n**EG230036000100011018180312168** (Account Number: 11018180312168)."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3230.8,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.854)",
+          "answer_excerpt": "The IBAN for Egyptian students (EGP account) to pay undergraduate application fees at UFE is:\n\n**EG230036000100011018180312168**\n\nPlease ensure you email the payment receipt to **`admission@ufe.edu.eg`** after transferring the **1,500 EGP**"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 7595.9,
+          "top_hit": "UFE Admissions And Fees :: Application Instructions & Bank Account Details (IBAN) (0.881)",
+          "answer_excerpt": "The IBAN for Egyptian students to pay undergraduate application fees at Crédit Agricole is **EG230036000100011018180312168**."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 986.2,
+          "top_hit": "UFE Admissions And Fees :: Application Instructions & Bank Account Details (IBAN) (0.881)",
+          "answer_excerpt": "The IBAN for Egyptian students (EGP account) at Crédit Agricole Egypt is **EG230036000100011018180312168**."
+        }
+      }
+    },
+    {
+      "id": "C4_09",
+      "category": "Web Portal & Admissions",
+      "question": "What is the general annual tuition fee in EGP for Egyptian students in Engineering Master's programs for 2026-2027?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.4,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (33.016)",
+          "answer_excerpt": "The general annual tuition fee for Egyptian students in Engineering Master's programs for 2026-2027 is **120,000 EGP**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 5736.9,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.693)",
+          "answer_excerpt": "The general annual tuition fee for Egyptian students in Engineering Master's programs for 2026-2027 is **120,000 EGP**."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 3111.5,
+          "top_hit": "UFE Admissions And Fees :: Master's (Postgraduate) Tuition Fees & Early Admission Discount (2026–2027) (0.722)",
+          "answer_excerpt": "The general annual tuition fee for Egyptian students in Engineering Master's programs for 2026-2027 is **120,000 EGP**."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 5041.8,
+          "top_hit": "UFE Admissions And Fees :: Master's (Postgraduate) Tuition Fees & Early Admission Discount (2026–2027) (0.722)",
+          "answer_excerpt": "The general annual tuition fee for Egyptian students in Engineering Master's programs for 2026-2027 is **120,000 EGP**."
+        }
+      }
+    },
+    {
+      "id": "C4_10",
+      "category": "Web Portal & Admissions",
+      "question": "When and in which city will the IEEE 3SCEA2027 conference take place?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (18.410)",
+          "answer_excerpt": "The IEEE 3SCEA2027 conference will take place from **20–22 April 2027** in **Alexandria, Egypt**."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2983.7,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.707)",
+          "answer_excerpt": "The IEEE 3SCEA2027 conference will take place from **20–22 April 2027** in **Alexandria, Egypt**."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 5011.0,
+          "top_hit": "UFE Overview And Governance :: IEEE 3SCEA2027 International Conference (Co-Organized by UFE) (0.812)",
+          "answer_excerpt": "The IEEE 3SCEA2027 conference will take place from **20–22 April 2027** in **Alexandria, Egypt**."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 9121.9,
+          "top_hit": "UFE Overview And Governance :: IEEE 3SCEA2027 International Conference (Co-Organized by UFE) (0.812)",
+          "answer_excerpt": "The IEEE 3SCEA2027 conference will take place from **20–22 April 2027** in **Alexandria, Egypt**."
+        }
+      }
+    },
+    {
+      "id": "C5_01",
+      "category": "Multi-Turn & Comparisons",
+      "question": "What are the electives in semester 7?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.4,
+          "top_hit": "Urban Engineering :: FixedChunk (8.756)",
+          "answer_excerpt": "The electives for Semester 7 in Urban Engineering are:\n- Smart Cities & Data for Territories\n- Environmental Regulations & Circular Economy\n- Urban Resilience & Risk Prevention\n- Inclusive Design Approaches"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 6102.7,
+          "top_hit": "Mechanical Mechatronics :: FixedChunk (0.588)",
+          "answer_excerpt": "The electives in semester 7 for AI Data Science Engineering are:\n- Deep Learning\n- AI-based Programming\n- Computer Game Theory\n\nFor other specializations, please specify which one you are interested in."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": false,
+          "latency_ms": 6167.9,
+          "top_hit": "Architecture Engineering :: Semester 7 (0.634)",
+          "answer_excerpt": "The electives in semester 7 depend on the specialization. Please specify which specialization you are interested in:\n\n- AI Data Science\n- Embedded Systems Robotics\n- Mechanical Mechatronics"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 8507.8,
+          "top_hit": "AI Data Science :: Semester 7 (0.696)",
+          "answer_excerpt": "In Semester 7 of the AI Data Science Engineering program, the electives are:\n\n- Deep Learning\n- AI-based Programming\n- Computer Game Theory"
+        }
+      }
+    },
+    {
+      "id": "C5_02",
+      "category": "Multi-Turn & Comparisons",
+      "question": "What courses do they take in semester 5?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.9,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (7.859)",
+          "answer_excerpt": "To provide you with the relevant courses for semester 5, I need to know which specialization you are interested in. UFE offers several programs, including Engineering, Management, Business Informatics, Applied Foreign Languages, Smart Energ"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 1.0,
+            "MRR@5": 0.25,
+            "nDCG@5": 0.43067655807339306
+          },
+          "passed": true,
+          "latency_ms": 6414.3,
+          "top_hit": "AI Data Science :: FixedChunk (0.547)",
+          "answer_excerpt": "In Semester 5 of the Cybersecurity and Communications Engineering program, students take the following courses:\n\n- Virtualization\n- Operating Systems\n- Introduction to Cybersecurity and Computer Storage\n- Penetration Testing and Ethical Hac"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 3882.3,
+          "top_hit": "AI Data Science :: Semester 5 (0.673)",
+          "answer_excerpt": "In Semester 5 of the Cybersecurity and Communications Engineering program, students take the following courses:\n\n- Virtualization\n- Operating Systems\n- Introduction to Cybersecurity and Computer Storage\n- Penetration Testing and Ethical Hac"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 4391.4,
+          "top_hit": "Cybersecurity Communications :: Semester 8 (0.715)",
+          "answer_excerpt": "In Semester 5 of the Cybersecurity and Communications Engineering program, students take the following courses:\n\n- Virtualization\n- Operating Systems\n- Introduction to Cybersecurity and Computer Storage\n- Penetration Testing and Ethical Hac"
+        }
+      }
+    },
+    {
+      "id": "C5_03",
+      "category": "Multi-Turn & Comparisons",
+      "question": "Which room is right next to her office?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 0.4,
+          "top_hit": "Campus Directory :: FixedChunk (8.138)",
+          "answer_excerpt": "Prof. Aida Nayer's office is in Room 233 on Floor 2. The room right next to her office is Room 232."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 4299.9,
+          "top_hit": "Campus Directory :: FixedChunk (0.571)",
+          "answer_excerpt": "Prof. Mahmoud Salem's office is in Room 105 on Floor 1. The room right next to her office is Glass Room 105."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.3333333333333333,
+            "nDCG@5": 0.5
+          },
+          "passed": false,
+          "latency_ms": 3003.1,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Provost, International Relations & Faculty Offices (Rooms 217–231) (0.591)",
+          "answer_excerpt": "The room right next to Prof. Aida Nayer's office (Room 233) is:\n- **Room 232** (Faculty | Main Campus Building | Floor 2 | Access: Zone 230-236 Corridor | Near: Room 231, Room 233) — **Prof. Osama Badr — Head of Mechanical Engineering Depar"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.3333333333333333,
+            "nDCG@5": 0.5
+          },
+          "passed": true,
+          "latency_ms": 4392.6,
+          "top_hit": "Campus Directory :: Second Floor (Floor 2) — Classrooms & Lecture Halls (Rooms 220–228B) (0.617)",
+          "answer_excerpt": "The room right next to Prof. Aida Nayer's office (Room 233) is:\n- **Room 232** (Prof. Osama Badr — Head of Mechanical Engineering Department) on one side.\n- **Room 234** (Prof. Soha Bahgat — Head of Tourism and Hospitality Management Depart"
+        }
+      }
+    },
+    {
+      "id": "C5_04",
+      "category": "Multi-Turn & Comparisons",
+      "question": "What are its two majors?",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 0.2,
+          "top_hit": "UFE Other Bachelor Programs :: FixedChunk (7.520)",
+          "answer_excerpt": "The Bachelor of Applied Foreign Languages at UFE offers two majors:\n\n1. **Business & International Commerce:** Focuses on corporate economics, trade law, and international marketing.\n2. **Specialized Translation:** Covers professional trans"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 5002.2,
+          "top_hit": "Cybersecurity Communications :: FixedChunk (0.448)",
+          "answer_excerpt": "The Bachelor of Applied Foreign Languages at UFE offers two majors:\n\n1. **Business & International Commerce:** Focuses on corporate economics, trade law, and international marketing.\n2. **Specialized Translation:** Focuses on professional t"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 0.5,
+            "nDCG@5": 0.6309297535714575
+          },
+          "passed": true,
+          "latency_ms": 5655.1,
+          "top_hit": "UFE Other Bachelor Programs :: Overview of All UFE Faculties & Undergraduate Bachelor Programs (0.499)",
+          "answer_excerpt": "The Bachelor of Applied Foreign Languages (LEA) at UFE offers two majors:\n\n1. **Business & International Commerce:** Focuses on corporate economics, trade law, and international marketing.\n2. **Specialized Translation:** Covers professional"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 5585.6,
+          "top_hit": "UFE Other Bachelor Programs :: Bachelor of Applied Foreign Languages (LEA) (0.792)",
+          "answer_excerpt": "The Bachelor of Applied Foreign Languages (LEA) at UFE offers two majors:\n\n1. **Business & International Commerce:** Focuses on corporate economics, trade law, and international marketing.\n2. **Specialized Translation:** Covers professional"
+        }
+      }
+    },
+    {
+      "id": "C5_05",
+      "category": "Multi-Turn & Comparisons",
+      "question": "Compare the French partner universities of Urban Engineering and Mechanical Mechatronics Engineering.",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 1.0,
+          "top_hit": "Mechanical Mechatronics :: FixedChunk (14.888)",
+          "answer_excerpt": "The French partner university for the **Mechanical Mechatronics Engineering** program is the **University of Haute Alsace (UHA)**. This program offers a dual degree, allowing students to earn an Egyptian bachelor's in 4 years and a French m"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": false,
+          "latency_ms": 5416.6,
+          "top_hit": "Urban Engineering :: FixedChunk (0.684)",
+          "answer_excerpt": "The Urban Engineering program is offered in partnership with **École des Ingénieurs de la Ville de Paris (EIVP)**, a member of Gustave Eiffel University. This program provides a dual degree with a French Engineering Degree accredited by the"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 5389.9,
+          "top_hit": "Mechanical Mechatronics :: Program Facts (0.684)",
+          "answer_excerpt": "The French partner university for the Urban Engineering program is EIVP - École des Ingénieurs de la Ville de Paris, which is a member of Gustave Eiffel University.\n\nThe French partner universities for the Mechanical Mechatronics Engineerin"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 0.0,
+            "R@3": 0.0,
+            "R@5": 0.0,
+            "MRR@5": 0.0,
+            "nDCG@5": 0.0
+          },
+          "passed": true,
+          "latency_ms": 3361.6,
+          "top_hit": "Mechanical Mechatronics :: Program Facts (0.684)",
+          "answer_excerpt": "The French partner universities for the Urban Engineering program is EIVP - École des Ingénieurs de la Ville de Paris - Gustave Eiffel University.\n\nThe French partner universities for the Mechanical Mechatronics Engineering program are Univ"
+        }
+      }
+    },
+    {
+      "id": "C5_06",
+      "category": "Multi-Turn & Comparisons",
+      "question": "Compare the 2026-2027 annual undergraduate tuition fees in EGP across Engineering, Management, and Applied Languages.",
+      "unanswerable": false,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1.2,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (34.900)",
+          "answer_excerpt": "For the academic year 2026–2027, the annual undergraduate tuition fees in EGP for Egyptian students are as follows:\n\n- **Engineering & Architecture:** 180,000 EGP\n- **Management & Business Informatics:** 160,000 EGP\n- **Applied Foreign Lang"
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1261.6,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.798)",
+          "answer_excerpt": "For the academic year 2026–2027, the annual undergraduate tuition fees in EGP for Egyptian students are as follows:\n\n- **Engineering & Architecture:** 180,000 EGP\n- **Management & Business Informatics:** 160,000 EGP\n- **Applied Foreign Lang"
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 2021.8,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Tuition Fees (Academic Year 2026–2027) (0.757)",
+          "answer_excerpt": "For the 2026–2027 academic year, the annual undergraduate tuition fees in EGP for Egyptian students are as follows:\n\n- **Engineering & Architecture:** 180,000 EGP\n- **Management & Business Informatics:** 160,000 EGP\n- **Applied Languages, S"
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {
+            "R@1": 1.0,
+            "R@3": 1.0,
+            "R@5": 1.0,
+            "MRR@5": 1.0,
+            "nDCG@5": 1.0
+          },
+          "passed": true,
+          "latency_ms": 1681.4,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Tuition Fees (Academic Year 2026–2027) (0.757)",
+          "answer_excerpt": "For the 2026–2027 academic year, the annual undergraduate tuition fees in EGP for Egyptian students are as follows:\n\n- **Engineering & Architecture:** 180,000 EGP\n- **Management & Business Informatics:** 160,000 EGP\n- **Applied Languages, S"
+        }
+      }
+    },
+    {
+      "id": "C6_01",
+      "category": "Unanswerable Abstention",
+      "question": "What is the student Wi-Fi password in the Main Campus Building?",
+      "unanswerable": true,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 0.5,
+          "top_hit": "Campus Directory :: FixedChunk (11.981)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 769.3,
+          "top_hit": "Campus Directory :: FixedChunk (0.538)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 1409.2,
+          "top_hit": "Campus Directory :: Ground Floor (Floor 0) — Lectures & Labs (0.497)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3305.3,
+          "top_hit": "Campus Directory :: Ground Floor (Floor 0) — Lectures & Labs (0.497)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        }
+      }
+    },
+    {
+      "id": "C6_02",
+      "category": "Unanswerable Abstention",
+      "question": "What are the daily lunch menu prices at the UFE campus cafeteria?",
+      "unanswerable": true,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 1.0,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (9.166)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 2499.5,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.544)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 687.7,
+          "top_hit": "UFE Admissions And Fees :: Student Housing & Dorms Fees (0.630)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3334.7,
+          "top_hit": "UFE Admissions And Fees :: Student Housing & Dorms Fees (0.630)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        }
+      }
+    },
+    {
+      "id": "C6_03",
+      "category": "Unanswerable Abstention",
+      "question": "How much does an annual student car parking permit cost at El Shorouk campus?",
+      "unanswerable": true,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 0.9,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (9.216)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 2403.5,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.539)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3876.1,
+          "top_hit": "UFE Admissions And Fees :: Student Housing & Dorms Fees (0.523)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3886.1,
+          "top_hit": "UFE Admissions And Fees :: Student Housing & Dorms Fees (0.523)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        }
+      }
+    },
+    {
+      "id": "C6_04",
+      "category": "Unanswerable Abstention",
+      "question": "What are the departure times for the UFE shuttle bus from Dokki and Mohandessin?",
+      "unanswerable": true,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 0.9,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (10.408)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3344.2,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.557)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 4388.1,
+          "top_hit": "UFE Overview And Governance :: Contact Information & Official Channels (0.609)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3206.7,
+          "top_hit": "UFE Overview And Governance :: Contact Information & Official Channels (0.609)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        }
+      }
+    },
+    {
+      "id": "C6_05",
+      "category": "Unanswerable Abstention",
+      "question": "What is the daily overdue fine per book at the UFE university library?",
+      "unanswerable": true,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 0.8,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (10.433)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3227.0,
+          "top_hit": "UFE Overview And Governance :: FixedChunk (0.584)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 2632.1,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Tuition Fees (Academic Year 2026–2027) (0.543)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 1985.9,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Tuition Fees (Academic Year 2026–2027) (0.543)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        }
+      }
+    },
+    {
+      "id": "C6_06",
+      "category": "Unanswerable Abstention",
+      "question": "What is the minimum GPA threshold before a student is placed on academic probation warning?",
+      "unanswerable": true,
+      "models": {
+        "M1: BM25 Lexical (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 0.8,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (18.728)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M2: Naive Dense RAG (pypdf)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3205.5,
+          "top_hit": "UFE Admissions And Fees :: FixedChunk (0.446)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M3: VLM-Semantic RAG (Ablation)": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 4352.2,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Scholarships (Merit & Sports — 2026–2027) (0.352)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        },
+        "M4: Proposed Hybrid VLM-RAG": {
+          "ir": {},
+          "passed": true,
+          "latency_ms": 3926.3,
+          "top_hit": "UFE Admissions And Fees :: Undergraduate Scholarships (Merit & Sports — 2026–2027) (0.352)",
+          "answer_excerpt": "I don't have that information in the current UFE records. Please contact Student Affairs or call 17054 for details."
+        }
+      }
+    }
+  ]
+}

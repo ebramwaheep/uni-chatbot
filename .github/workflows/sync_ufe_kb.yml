@@ -1,0 +1,42 @@
+name: Sync UFE Website Knowledge Base
+
+on:
+  # Runs automatically on the 1st of every month at 03:00 UTC, or anytime you click "Run workflow" on GitHub
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-kb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Sync ufe.edu.eg and rebuild knowledge_base.json
+        env:
+          SOVEREIGNEG_API_KEY: ${{ secrets.SOVEREIGNEG_API_KEY }}
+        run: python -u sync_website.py
+
+      - name: Commit updated knowledge base if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.md knowledge_base.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync UFE website data and knowledge_base.json"
+            git push
+          else
+            echo "No changes detected on ufe.edu.eg."
+          fi

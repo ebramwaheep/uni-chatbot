@@ -1,0 +1,5 @@
+Model,Recall@1,Recall@3,Recall@5,MRR@5,nDCG@5,InDomain_Acc,Abstention_Acc,Overall_Acc,Avg_Retrieval_ms
+M1: BM25 Lexical (pypdf),52.3,70.5,72.7,61.1,64.0,70.5,100.0,74.0,0.8
+M2: Naive Dense RAG (pypdf),52.3,70.5,79.5,63.1,67.3,68.2,100.0,72.0,3123.4
+M3: VLM-Semantic RAG (Ablation),72.7,84.1,93.2,80.2,83.4,93.2,100.0,94.0,3212.4
+M4: Proposed Hybrid VLM-RAG,72.7,81.8,95.5,79.6,83.4,100.0,100.0,100.0,3036.3

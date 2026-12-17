@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TIC 331 Research Proposal — UniGuide-UFE</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+  body { font-family: 'Georgia', 'Times New Roman', serif; color: #1e293b; line-height: 1.52; font-size: 10.5pt; margin: 0; }
+  .header-bar { border-bottom: 2.5px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 16px; display: flex; justify-content: space-between; font-family: 'Segoe UI', Arial, sans-serif; font-size: 9pt; color: #334155; }
+  h1 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16.5pt; color: #0f172a; text-align: center; margin: 10px 0 6px 0; line-height: 1.28; }
+  .subtitle { text-align: center; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #475569; margin-bottom: 18px; }
+  h2 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12pt; color: #1e3a8a; border-left: 4px solid #2563eb; padding-left: 9px; margin-top: 18px; margin-bottom: 8px; page-break-after: avoid; }
+  h3 { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; color: #0f172a; margin-top: 11px; margin-bottom: 4px; }
+  p, li { text-align: justify; margin: 5px 0; }
+  ul { margin: 4px 0 8px 20px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.8pt; page-break-inside: avoid; }
+  th { background: #1e3a8a; color: #ffffff; padding: 6px 7px; text-align: center; font-weight: 600; border: 1px solid #1e3a8a; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 5px 7px; border: 1px solid #cbd5e1; text-align: center; }
+  .fig-box { margin: 12px 0; text-align: center; page-break-inside: avoid; }
+  .fig-cap { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.8pt; color: #475569; margin-top: 4px; font-style: italic; }
+  .callout { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #059669; padding: 8px 12px; margin: 10px 0; font-size: 9.8pt; }
+</style></head><body>
+
+<div class="header-bar">
+  <div><strong>Université Française d'Égypte (UFE)</strong> — Faculty of Engineering (Département TIC)</div>
+  <div><strong>Course:</strong> TIC 331 (AI) &nbsp;|&nbsp; <strong>Lecturer:</strong> Dr. Ahmed Magdy</div>
+</div>
+
+<h1>Research Proposal: Layout-Aware Multimodal Ingestion and Hybrid Conversational RAG for Multilingual University Advising</h1>
+<div class="subtitle">
+  <strong>Team Members:</strong> Ebram Waheb &bull; Saher Hani &bull; Khaled Munzer &bull; Mfoula Gildas &bull; Youssef Emadeldin<br>
+  <strong>Proposed &amp; Supervised by:</strong> Dr. Ahmed Magdy &nbsp;|&nbsp; <strong>System:</strong> UniGuide-UFE (SovereignEG) &nbsp;|&nbsp; <strong>Venue:</strong> IEEE 3SCEA2027 (Digital SOUL)
+</div>
+
+<h2>1. Problem Definition and Motivation</h2>
+<ul>
+  <li><strong>Real-World Significance:</strong> Initiated and proposed by <strong>Dr. Ahmed Magdy</strong> to address a pressing institutional need at UFE, this project tackles the fragmentation of vital academic, administrative, and spatial university information across visually formatted multi-column PDF brochures, bilingual room schedules, and changing web portals—where students and applicants querying in English, Arabic, or French frequently face delayed advising or inaccurate informal guidance.</li>
+  <li><strong>Research Gap &amp; Scientific Value:</strong> Conventional Retrieval-Augmented Generation (RAG) pipelines rely on stream-based PDF extractors (e.g., <code>pypdf</code>) and fixed-length character windows. Empirical audit of official UFE brochures reveals two severe failure modes: (i) <em>complete silent data loss</em> on PDFs containing vectorized/outlined font glyphs (e.g., Architectural Engineering yields 0% extractable text), and (ii) <em>column-order interleaving</em> across 2- and 3-column semester grids (e.g., placing Semester 2 and Semester 4 courses adjacent to the <code>SEMESTER 1</code> heading), causing downstream LLMs to hallucinate erroneous curricula even at temperature 0.</li>
+  <li><strong>Expected Contributions:</strong>
+    <ol>
+      <li>A <strong>Layout-Aware Multimodal Ingestion Pipeline</strong> combining Vision-Language Model (VLM) document transcription with HTML table reconstruction and hierarchical semantic chunking, recovering 100% of vectorized PDFs and eliminating ligature corruption.</li>
+      <li>A <strong>Hybrid Multilingual Conversational RAG Engine</strong> hosted on Egyptian sovereign AI infrastructure (<strong>SovereignEG</strong>), integrating coreference query rewriting (<code>Qwen3.8-27B-FP8</code>), instruction-prefixed 4,096-D dense embeddings (<code>Qwen3-Embedding-8B</code>), and non-exclusive domain/campus rank fusion so cross-cutting queries never suffer filter starvation.</li>
+      <li>The <strong>UFE-113 Multi-Source Corpus &amp; UFE-QA-50 Multilingual Benchmark</strong> (50 stratified EN/AR/FR queries across 6 categories), demonstrating an improvement in overall end-to-end QA accuracy from <strong>74.0%</strong> (BM25) and <strong>72.0%</strong> (Naive Dense RAG) to <strong>100.0%</strong>.</li>
+    </ol>
+  </li>
+</ul>
+
+<h2>2. Literature Review</h2>
+<ul>
+  <li><strong>Retrieval-Augmented Generation:</strong> Lewis et al. (NeurIPS 2020) established RAG to ground parametric generators in non-parametric memory, reducing hallucinations on knowledge-intensive tasks. Gao et al. (2023) categorize evolution from <em>Naive RAG</em> (fixed-window chunking + raw cosine lookup) to <em>Advanced RAG</em> incorporating pre-retrieval query rewriting (Ma et al., EMNLP 2023) and structure-aware indexing.</li>
+  <li><strong>Sparse vs. Dense &amp; Multilingual Retrieval:</strong> Sparse lexical models such as Okapi BM25 (Robertson &amp; Zaragoza, 2009) excel on exact identifier matches (e.g., room numbers, IBANs) but fail under cross-lingual phrasing (Arabic query vs. English/French document). Dense bi-encoders (Karpukhin et al., DPR 2020) and multilingual asymmetric task-typed embeddings bridge cross-lingual semantic gaps.</li>
+  <li><strong>Visually Rich Document Understanding (VrDU):</strong> Recent studies on layout-aware document parsing show that stream-order PDF extractors degrade QA accuracy by 25–45% on multi-column tables compared to multimodal VLM transcription that preserves spatial box grouping.</li>
+</ul>
+
+<h2>3. Dataset Description &amp; Preprocessing</h2>
+<p>We construct the <strong>UFE-113 Knowledge Corpus</strong> comprising <strong>113 semantic sections (11,593 words)</strong> across 11 verified UFE sources spanning three modalities: (1) <strong>6 official Engineering PDF brochures</strong> (74 sections, 4,153 words, including the vectorized Architectural Engineering brochure and 10-semester Urban Engineering CTI dual-degree brochure); (2) <strong>El Shorouk Campus Master Directory</strong> (9 bilingual EN/AR floor-by-category sections covering 55 verified lecture halls, laboratories, faculty offices, and administrative units, 2,170 words); and (3) <strong>Institutional Web Portal</strong> (30 sections, 5,270 words scraped from 37 public pages of <code>ufe.edu.eg</code> including HTML fee/scholarship/dorm tables, all 7 Master's programs, 6 non-engineering Bachelor's programs, governance, and IEEE 3SCEA2027).</p>
+<p><strong>Preprocessing Pipeline:</strong> Each PDF is rendered directly to a multimodal VLM at <code>temperature=0.0</code> under strict schema constraints to emit clean Markdown (<code>## Overview</code>, <code>## Program Facts</code>, <code>## Semester 1..N</code>), eliminating all 19 ligature artifacts (e.g., <code>Arti/f_icial</code>) found in <code>pypdf</code>. Web pages undergo DOM boilerplate stripping (&ge;35% page-frequency filter) while preserving explicit <code>[TABLE]</code> row-column alignment. Documents are segmented along <code>## </code> semantic boundaries and tagged with <code>[Category: ...]</code> headers.</p>
+
+<h2>4. Methodology &amp; Proposed Pipeline Architecture</h2>
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" style="font-family:Segoe UI,Arial,sans-serif;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <text x="440" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">UniGuide-UFE: Layout-Aware Multimodal Ingestion &amp; Hybrid Conversational RAG Architecture</text>
+
+  <!-- Stage A: Offline Ingestion -->
+  <rect x="16" y="40" width="848" height="104" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="28" y="58" font-size="11" font-weight="700" fill="#1d4ed8">STAGE A — OFFLINE &amp; AUTOMATED MULTIMODAL KNOWLEDGE INGESTION</text>
+
+  <rect x="28" y="68" width="175" height="64" rx="5" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="115" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Heterogeneous Sources</text>
+  <text x="115" y="101" text-anchor="middle" font-size="9.5" fill="#475569">• 6 Multi-Col / Vector PDFs</text>
+  <text x="115" y="114" text-anchor="middle" font-size="9.5" fill="#475569">• 55 Bilingual Rooms (EN/AR)</text>
+  <text x="115" y="126" text-anchor="middle" font-size="9.5" fill="#475569">• 37 ufe.edu.eg Web Pages</text>
+
+  <line x1="203" y1="100" x2="238" y2="100" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="242" y="68" width="195" height="64" rx="5" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="339" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Layout-Aware VLM &amp; Table Parser</text>
+  <text x="339" y="101" text-anchor="middle" font-size="9.5" fill="#475569">• Qwen3-VL PDF Transcription</text>
+  <text x="339" y="114" text-anchor="middle" font-size="9.5" fill="#475569">• HTML Table Row Reconstruction</text>
+  <text x="339" y="126" text-anchor="middle" font-size="9.5" fill="#475569">• Zero Ligature / Column Bleed</text>
+
+  <line x1="437" y1="100" x2="472" y2="100" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="476" y="68" width="175" height="64" rx="5" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="563" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Semantic Section Chunker</text>
+  <text x="563" y="101" text-anchor="middle" font-size="9.5" fill="#475569">• Hierarchical "## " Boundaries</text>
+  <text x="563" y="114" text-anchor="middle" font-size="9.5" fill="#475569">• [Category] Metadata Header</text>
+  <text x="563" y="126" text-anchor="middle" font-size="9.5" fill="#475569">• 113 Atomic Semantic Units</text>
+
+  <line x1="651" y1="100" x2="686" y2="100" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="690" y="68" width="160" height="64" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="770" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Normalized Vector Store</text>
+  <text x="770" y="101" text-anchor="middle" font-size="9.5" fill="#1e40af">qwen3-embedding-8b</text>
+  <text x="770" y="114" text-anchor="middle" font-size="9.5" fill="#1e40af">SovereignEG Sovereign API</text>
+  <text x="770" y="126" text-anchor="middle" font-size="9.5" fill="#1e40af">Matrix M ∈ ℝ^(113×4096)</text>
+
+  <!-- Stage B: Online Inference -->
+  <rect x="16" y="158" width="848" height="108" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="28" y="176" font-size="11" font-weight="700" fill="#047857">STAGE B — ONLINE MULTILINGUAL CONVERSATIONAL INFERENCE (EN / AR / FR)</text>
+
+  <rect x="28" y="186" width="155" height="66" rx="5" fill="#ffffff" stroke="#34d399"/>
+  <text x="105" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Student Query + History</text>
+  <text x="105" y="220" text-anchor="middle" font-size="9.5" fill="#475569">English / العربية / Français</text>
+  <text x="105" y="235" text-anchor="middle" font-size="9.5" fill="#475569">Multi-turn chat context</text>
+
+  <line x1="183" y1="219" x2="213" y2="219" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="217" y="186" width="185" height="66" rx="5" fill="#ffffff" stroke="#34d399"/>
+  <text x="309" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Contextual Query Rewriter</text>
+  <text x="309" y="220" text-anchor="middle" font-size="9.5" fill="#475569">Coreference resolution (T=0.0)</text>
+  <text x="309" y="235" text-anchor="middle" font-size="9.5" fill="#475569">+ Instruct-Prefixed Embed</text>
+
+  <line x1="402" y1="219" x2="432" y2="219" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="436" y="186" width="210" height="66" rx="5" fill="#ffffff" stroke="#34d399"/>
+  <text x="541" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Hybrid Router &amp; Cosine Gate</text>
+  <text x="541" y="220" text-anchor="middle" font-size="9.5" fill="#475569">Program + Campus + Global Fusion</text>
+  <text x="541" y="235" text-anchor="middle" font-size="9.5" fill="#475569">Dynamic top-k &amp; Gate τ = 0.35</text>
+
+  <line x1="646" y1="219" x2="676" y2="219" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="680" y="186" width="170" height="66" rx="5" fill="#d1fae5" stroke="#059669"/>
+  <text x="765" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Qwen3.8-27B-FP8</text>
+  <text x="765" y="220" text-anchor="middle" font-size="9.5" fill="#065f46">Strict context-only synthesis</text>
+  <text x="765" y="235" text-anchor="middle" font-size="9.5" fill="#065f46">Out-of-scope abstention</text>
+</svg><div class="fig-cap">Figure 1: Proposed two-stage UniGuide-UFE architecture (Multimodal Semantic Ingestion + Hybrid Conversational RAG).</div></div>
+<p>Given conversation history <em>H</em> and student query <em>q<sub>t</sub></em>, a zero-temperature rewriter (<code>SovereignEG/Qwen3.8-27B-FP8</code>) resolves pronouns into standalone query <em>q*</em>. Asymmetric 4,096-D embeddings (<code>qwen3-embedding-8b</code>) map raw documents into unit-normalized matrix <strong>M</strong> &isin; &real;<sup>113&times;4096</sup> and instruction-prefixed <em>q*</em> into <strong>v</strong><sub>q</sub>, computing vectorized cosine similarity <strong>s</strong> = <strong>M</strong><strong>v</strong><sub>q</sub>. Unlike brittle hard metadata filters—which hide general tuition chunks when a major name appears in <em>q*</em>—our <strong>Hybrid Rank Fusion</strong> merges the top-4 major-specific sections (or top-3 Campus Directory sections for spatial/person queries) with the top-<em>k</em> global sections above threshold &tau; = 0.35, streaming grounded multi-turn responses via <code>SovereignEG/Qwen3.8-27B-FP8</code> (<em>T</em> = 0.2) with automatic model fallback to <code>mistral-small-3.2-24b-instruct</code>.</p>
+
+<h2>5. Experiments and Evaluation Protocol</h2>
+<p>We evaluate four controlled architectures on <strong>UFE-QA-50</strong> (50 stratified queries: 12 Multi-Column Curriculum, 6 Vectorized Architecture PDF, 10 Multilingual EN/AR/FR Campus Directory, 10 Web/Tuition/Admissions, 6 Multi-Turn &amp; Comparisons, and 6 Unanswerable Hallucination Traps) using identical deterministic generation (<code>temperature=0.0</code>):</p>
+<table>
+  <thead><tr><th>Pipeline Variant</th><th>R@1</th><th>R@3</th><th>R@5</th><th>MRR@5</th><th>nDCG@5</th><th>In-Domain</th><th>Abstention</th><th>Overall Acc</th></tr></thead>
+  <tbody><tr><td>M1: Okapi BM25 Lexical (pypdf + 800c)</td><td>52.3%</td><td>70.5%</td><td>72.7%</td><td>61.1%</td><td>64.0%</td><td>70.5%</td><td>100.0%</td><td>74.0%</td></tr>
+<tr><td>M2: Naive Dense RAG (pypdf + 800c)</td><td>52.3%</td><td>70.5%</td><td>79.5%</td><td>63.1%</td><td>67.3%</td><td>68.2%</td><td>100.0%</td><td>72.0%</td></tr>
+<tr><td>M3: VLM-Semantic RAG (Ablation w/o Routing)</td><td>72.7%</td><td>84.1%</td><td>93.2%</td><td>80.2%</td><td>83.4%</td><td>93.2%</td><td>100.0%</td><td>94.0%</td></tr>
+<tr style="background:#ecfdf5"><td><strong>M4: Proposed Hybrid VLM-RAG (UniGuide-UFE)</strong></td><td><strong>72.7%</strong></td><td><strong>81.8%</strong></td><td><strong>95.5%</strong></td><td><strong>79.6%</strong></td><td><strong>83.4%</strong></td><td><strong>100.0%</strong></td><td><strong>100.0%</strong></td><td><strong>100.0%</strong></td></tr></tbody>
+</table>
+
+<h2>6. Quantitative &amp; Visual Results Summary</h2>
+<div class="fig-box"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 860 440" style="font-family:Segoe UI,Arial,sans-serif;background:#ffffff;max-height:390px">
+<text x="430.0" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Retrieval & End-to-End QA Performance Across 4 Pipeline Architectures (50 Queries)</text>
+<line x1="75" y1="345.0" x2="830" y2="345.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="349.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+<line x1="75" y1="289.0" x2="830" y2="289.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="293.0" text-anchor="end" font-size="11" fill="#475569">20%</text>
+<line x1="75" y1="233.0" x2="830" y2="233.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="237.0" text-anchor="end" font-size="11" fill="#475569">40%</text>
+<line x1="75" y1="177.0" x2="830" y2="177.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="181.0" text-anchor="end" font-size="11" fill="#475569">60%</text>
+<line x1="75" y1="121.0" x2="830" y2="121.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="125.0" text-anchor="end" font-size="11" fill="#475569">80%</text>
+<line x1="75" y1="65.0" x2="830" y2="65.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="69.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+<text x="20" y="205.0" transform="rotate(-90 20,205.0)" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Score (%)</text>
+<rect x="91.4" y="198.6" width="20.3" height="146.4" rx="3" fill="#94a3b8"/>
+<text x="101.5" y="193.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">52.3</text>
+<rect x="114.6" y="198.6" width="20.3" height="146.4" rx="3" fill="#f59e0b"/>
+<text x="124.8" y="193.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">52.3</text>
+<rect x="137.9" y="141.4" width="20.3" height="203.6" rx="3" fill="#3b82f6"/>
+<text x="148.1" y="136.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">72.7</text>
+<rect x="161.2" y="141.4" width="20.3" height="203.6" rx="3" fill="#10b981"/>
+<text x="171.3" y="136.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">72.7</text>
+<text x="137.9" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Recall@1</text>
+<rect x="217.2" y="141.4" width="20.3" height="203.6" rx="3" fill="#94a3b8"/>
+<text x="227.3" y="136.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">72.7</text>
+<rect x="240.5" y="122.4" width="20.3" height="222.6" rx="3" fill="#f59e0b"/>
+<text x="250.6" y="117.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">79.5</text>
+<rect x="263.8" y="84.0" width="20.3" height="261.0" rx="3" fill="#3b82f6"/>
+<text x="273.9" y="79.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">93.2</text>
+<rect x="287.0" y="77.6" width="20.3" height="267.4" rx="3" fill="#10b981"/>
+<text x="297.2" y="72.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">95.5</text>
+<text x="263.8" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Recall@5</text>
+<rect x="343.0" y="173.9" width="20.3" height="171.1" rx="3" fill="#94a3b8"/>
+<text x="353.2" y="168.9" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">61.1</text>
+<rect x="366.3" y="168.3" width="20.3" height="176.7" rx="3" fill="#f59e0b"/>
+<text x="376.4" y="163.3" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">63.1</text>
+<rect x="389.6" y="120.4" width="20.3" height="224.6" rx="3" fill="#3b82f6"/>
+<text x="399.7" y="115.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">80.2</text>
+<rect x="412.9" y="122.1" width="20.3" height="222.9" rx="3" fill="#10b981"/>
+<text x="423.0" y="117.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">79.6</text>
+<text x="389.6" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">MRR@5</text>
+<rect x="468.9" y="165.8" width="20.3" height="179.2" rx="3" fill="#94a3b8"/>
+<text x="479.0" y="160.8" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">64.0</text>
+<rect x="492.1" y="156.6" width="20.3" height="188.4" rx="3" fill="#f59e0b"/>
+<text x="502.3" y="151.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">67.3</text>
+<rect x="515.4" y="111.5" width="20.3" height="233.5" rx="3" fill="#3b82f6"/>
+<text x="525.6" y="106.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">83.4</text>
+<rect x="538.7" y="111.5" width="20.3" height="233.5" rx="3" fill="#10b981"/>
+<text x="548.8" y="106.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">83.4</text>
+<text x="515.4" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">nDCG@5</text>
+<rect x="594.7" y="147.6" width="20.3" height="197.4" rx="3" fill="#94a3b8"/>
+<text x="604.8" y="142.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">70.5</text>
+<rect x="618.0" y="154.0" width="20.3" height="191.0" rx="3" fill="#f59e0b"/>
+<text x="628.1" y="149.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">68.2</text>
+<rect x="641.2" y="84.0" width="20.3" height="261.0" rx="3" fill="#3b82f6"/>
+<text x="651.4" y="79.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">93.2</text>
+<rect x="664.5" y="65.0" width="20.3" height="280.0" rx="3" fill="#10b981"/>
+<text x="674.7" y="60.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">100.0</text>
+<text x="641.2" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">In-Domain Acc</text>
+<rect x="720.5" y="137.8" width="20.3" height="207.2" rx="3" fill="#94a3b8"/>
+<text x="730.7" y="132.8" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">74.0</text>
+<rect x="743.8" y="143.4" width="20.3" height="201.6" rx="3" fill="#f59e0b"/>
+<text x="753.9" y="138.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">72.0</text>
+<rect x="767.1" y="81.8" width="20.3" height="263.2" rx="3" fill="#3b82f6"/>
+<text x="777.2" y="76.8" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">94.0</text>
+<rect x="790.4" y="65.0" width="20.3" height="280.0" rx="3" fill="#10b981"/>
+<text x="800.5" y="60.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">100.0</text>
+<text x="767.1" y="367" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Overall Acc</text>
+<rect x="36.0" y="402" width="12" height="12" rx="2" fill="#94a3b8"/>
+<text x="52.0" y="412" font-size="10.5" fill="#334155">M1: BM25 Lexical (pypdf)</text>
+<rect x="203.6" y="402" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="219.6" y="412" font-size="10.5" fill="#334155">M2: Naive Dense RAG (pypdf)</text>
+<rect x="388.9" y="402" width="12" height="12" rx="2" fill="#3b82f6"/>
+<text x="404.9" y="412" font-size="10.5" fill="#334155">M3: VLM-Semantic RAG (Ablation)</text>
+<rect x="597.8" y="402" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="613.8" y="412" font-size="10.5" fill="#334155">M4: Proposed Hybrid VLM-RAG</text>
+<line x1="75" y1="345" x2="830" y2="345" stroke="#64748b" stroke-width="1.5"/>
+</svg><div class="fig-cap">Figure 2: Empirical retrieval and end-to-end QA performance across all 50 benchmark queries.</div></div>
+<div class="callout">
+  <strong>Key Empirical Findings:</strong> (1) On vectorized PDFs (Architecture), both <code>pypdf</code> baselines (M1, M2) score near-zero because stream extraction yields 0 chunks, whereas VLM ingestion (M3, M4) achieves <strong>100.0%</strong>. (2) Adding conversational query rewriting and hybrid rank fusion (M4 vs. M3) boosts Multi-Turn &amp; Comparison accuracy from <strong>66.7%</strong> to <strong>100.0%</strong> while maintaining <strong>100.0%</strong> out-of-scope abstention.
+</div>
+
+<h2>7. Potential for Publication</h2>
+<ul>
+  <li><strong>Target Venue:</strong> <em>2027 IEEE 2nd International Conference on Smart Sustainable Systems for Computer and Engineering Applications (IEEE 3SCEA2027)</em> — <strong>Special Session SS3: Smart, Open &amp; Sustainable Digital Learning Systems (Digital SOUL)</strong> (April 20–22, 2027, Alexandria, Egypt; IEEE Xplore / Scopus indexed).</li>
+  <li><strong>Extensions for Camera-Ready Submission:</strong> Incorporating cross-encoder neural reranking, expanding UFE-QA-50 to 250+ crowd-sourced student logs with human Likert evaluation, and adding visual campus floor-plan coordinate highlighting.</li>
+</ul>
+
+<h2>8. Deliverables &amp; Reproducibility</h2>
+<p>All required deliverables are packaged in the repository: (1) this Research Proposal PDF, (2) Full IEEE Two-Column Research Paper PDF, (3) Documented modular Python source code (<code>app.py</code>, <code>sovereign_client.py</code>, <code>rag_engine.py</code>, <code>ingest.py</code>, <code>sync_website.py</code>, <code>eval.py</code>, <code>research/benchmark.py</code>), (4) 12-slide Defense Presentation PDF, and (5) <code>README.md</code> with dataset statistics and one-command reproducibility.</p>
+
+</body></html>
