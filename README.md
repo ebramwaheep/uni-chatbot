@@ -17,22 +17,16 @@ University institutional knowledge is fragmented across visually dense multi-col
 
 ## 2. Dataset Description & Statistics
 
-The curated **UFE-113 Multi-Source Knowledge Corpus** integrates three heterogeneous data modalities totaling **113 semantic sections (11,593 words)** embedded into 4,096-dimensional vectors (`qwen3-embedding-8b` via SovereignEG):
+The curated **UFE-206 Multi-Source Knowledge Corpus** integrates three heterogeneous data modalities across **22 official sources totaling 206 semantic sections (23,598 words)** embedded into 4,096-dimensional vectors (`qwen3-embedding-8b` via SovereignEG):
 
-| Source Category | Modality | Origin | Semantic Chunks | Word Count | Notes |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| `AI Data Science` | 2-page 3-col PDF | Official UFE Brochure | 12 | 673 | 8 semesters, 240 ECTS |
-| `Architecture Engineering` | 2-page 2-col **Vector PDF** | Official UFE Brochure | 12 | 701 | 0% selectable text in `pypdf`; recovered via VLM |
-| `Cybersecurity Communications` | 2-page 3-col PDF | Official UFE Brochure | 12 | 682 | 8 semesters, 240 ECTS |
-| `Embedded Systems Robotics` | 2-page 3-col PDF | Official UFE Brochure | 12 | 641 | 8 semesters, 240 ECTS |
-| `Mechanical Mechatronics` | 2-page 2-col PDF | Official UFE Brochure | 12 | 569 | 8 semesters, 240 ECTS |
-| `Urban Engineering` | 2-page 2-col PDF | Official UFE Brochure | 14 | 887 | 10 semesters (4+1 CTI EIVP dual degree) |
-| `Campus Directory` | Bilingual Tabular (EN/AR) | Door Signs & 2026–27 Timetables | 9 | 2,170 | 55 verified rooms, labs & offices (Floors 0–2) |
-| `UFE Admissions And Fees` | HTML Tables & Web Text | `ufe.edu.eg` (6 pages) | 8 | 1,784 | 2026–27 tuition, dorms, scholarships, CECRL, IBANs |
-| `UFE Master Programs` | Web Program Pages | `ufe.edu.eg` (7 pages) | 8 | 1,094 | All 7 French-partner Master's degrees |
-| `UFE Other Bachelor Programs` | Web Program Pages | `ufe.edu.eg` (6 pages) | 7 | 990 | Business, Hospitality, Marketing, BIDA, LEA, Smart Energy |
-| `UFE Overview And Governance` | Web Pages | `ufe.edu.eg` (12 pages) | 7 | 1,402 | Mission, Vision 2030, Presidency, Board of Trustees, 3SCEA2027 |
-| **Total** | **3 Modalities** | **11 Sources** | **113** | **11,593** | **4,096-D `qwen3-embedding-8b` vectors** |
+| Source Group | Modality | Origin | Sources | Semantic Chunks | Word Count | Notes |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **Engineering Bachelor Brochures** | Multi-column PDFs (incl. 1 Vector PDF) | Official UFE Brochures | 6 | 74 | 4,129 | AI & Data Science, Architecture (0% selectable text), Cybersecurity, Embedded & Robotics, Mechanical & Mechatronics, Urban (4+1 EIVP) |
+| **Other Bachelor Brochures** | Multi-column PDFs (incl. 1 Vector PDF) | Official UFE Brochures | 5 | 46 | 3,292 | Applied Languages, BUT Smart Energy, Digital Marketing, Economics & Management, Hospitality/Hotel Management (0% selectable text) |
+| **Master's Degree Brochures** | Multi-column PDFs | Official UFE Brochures | 6 | 47 | 3,463 | Computer Networks & IoT (Le CNAM), Mechanical IVeM (UHA), European & Int'l Studies (USN), Heritage Management (UPS), LECCO (UMLP), Smart Buildings BI2E (CY Cergy) |
+| **Campus Directory** | Bilingual Tabular (EN/AR) | Door Signs & 2026–27 Timetables | 1 | 9 | 2,170 | 55 verified rooms, labs & offices (Floors 0–2) |
+| **Live `ufe.edu.eg` Sync** | HTML Tables & Web Text | `ufe.edu.eg` (31+ pages) | 4 | 30 | 10,544 | Admissions & tuition fees, scholarships, dorms, governance, programs |
+| **Total** | **3 Modalities** | **22 Sources** | **22** | **206** | **23,598** | **4,096-D `qwen3-embedding-8b` vectors** |
 
 ---
 
@@ -40,11 +34,11 @@ The curated **UFE-113 Multi-Source Knowledge Corpus** integrates three heterogen
 
 ```text
 Offline / Periodic Ingestion (ingest.py & sync_website.py)
-  ├── data/*.pdf ──► Qwen3-VL Layout Transcription ─────► data/extracted/*.md ──┐
-  ├── ufe.edu.eg ──► Sitemap + HTML Table Scraper ─────► data/ufe_*.md ────────┼──► Semantic "## " Chunking
-  └── Verified Campus Survey ──────────────────────────► data/campus_directory.md┘         │
-                                                                                           ▼
-                                                           knowledge_base.json (113 × 4096-D qwen3-embedding-8b)
+  ├── data/*.pdf (17 brochures) ─► Qwen3-VL Layout Transcription ─► data/extracted/*.md ──┐
+  ├── ufe.edu.eg ────────────────► Sitemap + HTML Table Scraper ──► data/ufe_*.md ────────┼──► Semantic "## " Chunking
+  └── Verified Campus Survey ─────────────────────────────────────► data/campus_directory.md┘         │
+                                                                                                      ▼
+                                                                      knowledge_base.json (206 × 4096-D qwen3-embedding-8b)
 
 Online Conversational Inference (rag_engine.py, sovereign_client.py & app.py)
   Student Query (EN / AR / FR) + Chat History
@@ -56,7 +50,7 @@ Online Conversational Inference (rag_engine.py, sovereign_client.py & app.py)
   [2] Asymmetric Query Embedding (qwen3-embedding-8b with Instruct/Query prefix)
        │
        ▼
-  [3] Hybrid Domain & Campus Router + Vectorized Cosine Similarity + Threshold Gate (τ = 0.35)
+  [3] Degree-Aware Non-Exclusive Hybrid Router (Undergrad / Master's / Campus) + Cosine Similarity + Threshold Gate (τ = 0.35)
        │
        ▼
   [4] Grounded Low-Temperature Streaming Generation (SovereignEG/Qwen3.8-27B-FP8, T = 0.2, strict abstention)
@@ -70,26 +64,27 @@ Online Conversational Inference (rag_engine.py, sovereign_client.py & app.py)
 uni-chatbot/
 ├── app.py                        # Streamlit conversational UI with live streaming & source inspector
 ├── sovereign_client.py           # SovereignEG OpenAI-compatible REST & SSE streaming client
-├── rag_engine.py                 # Core retrieval, query rewriting, hybrid routing & generation engine
+├── rag_engine.py                 # Core retrieval, query rewriting, degree-aware hybrid routing & generation engine
 ├── ingest.py                     # Multimodal PDF-to-Markdown extractor + incremental vector builder
 ├── sync_website.py               # Automated ufe.edu.eg sitemap & HTML table updater
 ├── eval.py                       # Fast 25-case CI regression test suite
-├── knowledge_base.json           # Pre-computed 113-chunk vector index
+├── knowledge_base.json           # Pre-computed 206-chunk vector index (22 sources)
 ├── requirements.txt              # Python package specifications
 ├── run.bat                       # One-click Windows launcher for the Streamlit chatbot
 ├── update.bat                    # One-click Windows updater to sync ufe.edu.eg & rebuild vectors
 ├── .github/workflows/            # Monthly automated GitHub Actions sync workflow
 ├── data/
-│   ├── *.pdf                     # 6 official UFE engineering brochures
+│   ├── *.pdf                     # 17 official UFE Bachelor's & Master's brochures
 │   ├── extracted/*.md            # Inspectable VLM-transcribed Markdown per PDF
 │   ├── campus_directory.md       # 55 verified El Shorouk campus rooms, labs & offices (EN/AR)
 │   └── ufe_*.md                  # Structured ufe.edu.eg admissions, fees, programs & governance
 └── research/
     ├── benchmark.py              # Reproducible 50-query × 4-model scientific benchmark & SVG plots
+    ├── build_office_docs.py      # Reproducible generator for Word (.docx) & PowerPoint (.pptx) deliverables
     ├── results/                  # Empirical metrics (CSV/JSON) and publication figures
-    ├── UFE_Research_Proposal.pdf     # Deliverable: Formal Research Proposal (PDF)
-    ├── UFE_IEEE_Paper.pdf            # Deliverable: IEEE Conference Paper (2-column IEEE format)
-    └── UFE_Presentation_Slides.pdf   # Deliverable: 12-Slide Defense Presentation Deck
+    ├── UFE_Research_Proposal.docx    # Deliverable: Formal Research Proposal (Word)
+    ├── UFE_IEEE_Paper.docx           # Deliverable: IEEE Conference Paper (2-column Word)
+    └── UFE_Presentation_Slides.pptx  # Deliverable: 12-Slide Defense Presentation Deck (PowerPoint)
 ```
 
 ---
