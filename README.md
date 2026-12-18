@@ -25,7 +25,7 @@ The curated **UFE-206 Multi-Source Knowledge Corpus** integrates three heterogen
 | **Other Bachelor Brochures** | Multi-column PDFs (incl. 1 Vector PDF) | Official UFE Brochures | 5 | 46 | 3,292 | Applied Languages, BUT Smart Energy, Digital Marketing, Economics & Management, Hospitality/Hotel Management (0% selectable text) |
 | **Master's Degree Brochures** | Multi-column PDFs | Official UFE Brochures | 6 | 47 | 3,463 | Computer Networks & IoT (Le CNAM), Mechanical IVeM (UHA), European & Int'l Studies (USN), Heritage Management (UPS), LECCO (UMLP), Smart Buildings BI2E (CY Cergy) |
 | **Campus Directory** | Bilingual Tabular (EN/AR) | Door Signs & 2026–27 Timetables | 1 | 9 | 2,170 | 55 verified rooms, labs & offices (Floors 0–2) |
-| **Live `ufe.edu.eg` Sync** | HTML Tables & Web Text | `ufe.edu.eg` (31+ pages) | 4 | 30 | 10,544 | Admissions & tuition fees, scholarships, dorms, governance, programs |
+| **Live `ufe.edu.eg` Sync** | HTML Tables & Web Text | `ufe.edu.eg` (sitemap-driven, 30+ pages) | 4 | 30 | 10,544 | Admissions & tuition fees, scholarships, dorms, governance, programs |
 | **Total** | **3 Modalities** | **22 Sources** | **22** | **206** | **23,598** | **4,096-D `qwen3-embedding-8b` vectors** |
 
 ---
@@ -67,7 +67,7 @@ uni-chatbot/
 ├── rag_engine.py                 # Core retrieval, query rewriting, degree-aware hybrid routing & generation engine
 ├── ingest.py                     # Multimodal PDF-to-Markdown extractor + incremental vector builder
 ├── sync_website.py               # Automated ufe.edu.eg sitemap & HTML table updater
-├── eval.py                       # Fast 25-case CI regression test suite
+├── eval.py                       # Golden regression test suite (retrieval + answer checks)
 ├── knowledge_base.json           # Pre-computed 206-chunk vector index (22 sources)
 ├── requirements.txt              # Python package specifications
 ├── run.bat                       # One-click Windows launcher for the Streamlit chatbot
@@ -78,13 +78,6 @@ uni-chatbot/
 │   ├── extracted/*.md            # Inspectable VLM-transcribed Markdown per PDF
 │   ├── campus_directory.md       # 55 verified El Shorouk campus rooms, labs & offices (EN/AR)
 │   └── ufe_*.md                  # Structured ufe.edu.eg admissions, fees, programs & governance
-└── research/
-    ├── benchmark.py              # Reproducible 50-query × 4-model scientific benchmark & SVG plots
-    ├── build_office_docs.py      # Reproducible generator for Word (.docx) & PowerPoint (.pptx) deliverables
-    ├── results/                  # Empirical metrics (CSV/JSON) and publication figures
-    ├── UFE_Research_Proposal.docx    # Deliverable: Formal Research Proposal (Word)
-    ├── UFE_IEEE_Paper.docx           # Deliverable: IEEE Conference Paper (2-column Word)
-    └── UFE_Presentation_Slides.pptx  # Deliverable: 12-Slide Defense Presentation Deck (PowerPoint)
 ```
 
 ---
@@ -121,12 +114,8 @@ python ingest.py --reextract --reembed
 python sync_website.py
 ```
 
-### 3. Reproduce All Paper Experiments & Figures
+### 3. Run the Regression Test Suite
 ```powershell
-# Fast regression check
+# Golden question set (retrieval + grounded-answer checks)
 python eval.py
-
-# Full 50-query × 4-model scientific benchmark (generates CSV, JSON logs, and SVG charts)
-python -u research/benchmark.py
 ```
-All quantitative tables and figures reported in the paper are written deterministically (`temperature = 0.0`) to `research/results/`.

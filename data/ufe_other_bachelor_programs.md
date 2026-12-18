@@ -1,12 +1,12 @@
 ## Overview of All UFE Faculties & Undergraduate Bachelor Programs
 
-UFE (University for Future Egypt) offers the following non-engineering, 3-year French-Egyptian dual-degree Bachelor's programs in partnership with leading French universities:
+UFE (Université Française d'Égypte — The French University in Egypt) offers the following non-engineering, 3-year French-Egyptian dual-degree Bachelor's programs in partnership with leading French universities:
 
 | # | Program | French Partner University | Duration | ECTS | Language(s) |
 |---|---------|--------------------------|----------|------|-------------|
 | 1 | Bachelor of Economics and Management (Major Management) | Nantes University | 3 years | 180 | English & French |
-| 2 | Bachelor of Hospitality Management | Paris 1 Panthéon Sorbonne University | 3 years | — | English |
-| 3 | Bachelor of Digital Marketing | IUT de Blois – Université de Tours | 3 years | — | English |
+| 2 | Bachelor of Hospitality Management | Paris 1 Panthéon Sorbonne University | 3 years | 180 | English |
+| 3 | Bachelor of Digital Marketing | IUT de Blois – Université de Tours | 3 years | 180 | English |
 | 4 | Bachelor of Business Informatics and Data Analytics | IUT of Vannes – University of Southern Brittany | 3 years | — | English |
 | 5 | Bachelor of Applied Foreign Languages | Sorbonne Nouvelle University | 3 years | 180 | French, English & Arabic |
 | 6 | Bachelor of Smart Energy Management & Innovation | CY Cergy Paris Université | 3 years (Bac+3) | 180 | English |

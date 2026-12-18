@@ -1,6 +1,6 @@
 ## Overview of All UFE Master's (Postgraduate) Programs
 
-UFE (University for Future Education) offers the following seven Master's (postgraduate) degree programs in partnership with French universities. All programs are recognized in Egypt and, where noted, certified by the French Ministry of Higher Education.
+UFE (Université Française d'Égypte — The French University in Egypt) offers the following seven Master's (postgraduate) degree programs in partnership with French universities. All programs are recognized in Egypt and, where noted, certified by the French Ministry of Higher Education.
 
 | # | Program | Duration | French Partner University | Language(s) |
 |---|---------|----------|--------------------------|-------------|
@@ -10,7 +10,7 @@ UFE (University for Future Education) offers the following seven Master's (postg
 | 4 | European and International Studies – "Middle East" Track | 2 years | Sorbonne Nouvelle University | French (primary) and English |
 | 5 | Heritage Management and Tourism Enhancement | 2 years | Paris 1 Panthéon-Sorbonne University | English |
 | 6 | Smart Buildings and Energy Efficiency | 1 year (M2) | CY Cergy Paris University | English |
-| 7 | Languages, E-Commerce, and Communication (LECCO) | 2 years | University of Franche-Comté (UFC) | English, Arabic, and French (trilingual; majority in English) |
+| 7 | Languages, E-Commerce, and Communication (LECCO) | 2 years | Marie & Louis Pasteur University (UMLP, formerly University of Franche-Comté) | English, Arabic, and French (trilingual; majority in English) |
 
 ---
 
@@ -222,7 +222,7 @@ UFE (University for Future Education) offers the following seven Master's (postg
 
 **Duration:** 2 years
 
-**French Partner University:** University of Franche-Comté (UFC) (France)
+**French Partner University:** Marie & Louis Pasteur University (UMLP, formerly University of Franche-Comté) (France)
 
 **Teaching Language(s):** Trilingual — English, Arabic, and French (majority of courses taught in English)
 
@@ -231,7 +231,7 @@ UFE (University for Future Education) offers the following seven Master's (postg
 - Multidisciplinary program structured around three key areas: foreign languages, web development, and communication.
 - Delocalized master's degree: Students obtain a degree certified by the French Ministry of Higher Education and recognized through equivalency by the Egyptian Ministry of Higher Education, offering global recognition and credibility.
 - Accessible to English-speaking students: The program welcomes a diverse range of learners, fostering linguistic and cultural development.
-- High quality teaching: Students benefit from a blend of Egyptian professors and visiting professors from the University of Franche-Comté (UFC), providing a wide range of expertise and viewpoints.
+- High quality teaching: Students benefit from a blend of Egyptian professors and visiting professors from Marie & Louis Pasteur University (formerly University of Franche-Comté), providing a wide range of expertise and viewpoints.
 - Nearly half of the coursework is dedicated to practical projects.
 
 **Internships:**
